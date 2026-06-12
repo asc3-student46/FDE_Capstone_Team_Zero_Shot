@@ -1,0 +1,3889 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solo Capstone Master Playbook</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --panel: #111827;
+            --panel-2: #1f2937;
+            --line: #334155;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --accent: #22d3ee;
+            --ok: #22c55e;
+            --warn: #f59e0b;
+            --bad: #ef4444;
+            --a: #f97316;
+            --b: #38bdf8;
+            --c: #eab308;
+            --d: #22c55e;
+            --e: #a78bfa;
+            --f: #ec4899;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            --sans: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(circle at top left, #111b33 0%, var(--bg) 45%);
+            color: var(--text);
+            font-family: var(--sans);
+            line-height: 1.55;
+        }
+
+        .app {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            border-right: 1px solid var(--line);
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(6px);
+            padding: 18px;
+        }
+
+        .brand {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .sub {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .progress-wrap {
+            margin: 10px 0 16px;
+            padding: 10px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #0b1220;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .bar {
+            height: 10px;
+            background: #111827;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .bar>span {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #06b6d4, #22c55e);
+            transition: width 0.25s ease;
+        }
+
+        .search {
+            width: 100%;
+            margin: 8px 0 16px;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: #0b1220;
+            color: var(--text);
+        }
+
+        .nav h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            margin: 14px 0 6px;
+        }
+
+        .nav a {
+            display: block;
+            text-decoration: none;
+            color: var(--text);
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin: 3px 0;
+            border: 1px solid transparent;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #0b1220;
+            border-color: var(--line);
+            color: var(--accent);
+        }
+
+        .main {
+            padding: 22px 26px 120px;
+            overflow-x: hidden;
+        }
+
+        .header {
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: linear-gradient(160deg, #0b1220 0%, #111827 100%);
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+            font-size: 26px;
+        }
+
+        .header p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .quick {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .chip {
+            border: 1px solid var(--line);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            color: var(--muted);
+            background: #0b1220;
+        }
+
+        .chip.a {
+            border-color: var(--a);
+            color: var(--a);
+        }
+
+        .chip.b {
+            border-color: var(--b);
+            color: var(--b);
+        }
+
+        .chip.c {
+            border-color: var(--c);
+            color: var(--c);
+        }
+
+        .chip.d {
+            border-color: var(--d);
+            color: var(--d);
+        }
+
+        .chip.e {
+            border-color: var(--e);
+            color: var(--e);
+        }
+
+        .chip.f {
+            border-color: var(--f);
+            color: var(--f);
+        }
+
+        .section {
+            margin-top: 22px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--panel);
+            overflow: hidden;
+        }
+
+        .section>.title {
+            margin: 0;
+            padding: 14px 16px;
+            font-size: 20px;
+            border-bottom: 1px solid var(--line);
+            background: #0b1220;
+        }
+
+        .content {
+            padding: 16px;
+        }
+
+        .note {
+            border-left: 4px solid var(--accent);
+            background: #0b1220;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0 14px;
+        }
+
+        .note.warn {
+            border-left-color: var(--warn);
+        }
+
+        .note.good {
+            border-left-color: var(--ok);
+        }
+
+        .note.bad {
+            border-left-color: var(--bad);
+        }
+
+        .task {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            margin: 12px 0;
+            background: var(--panel-2);
+            overflow: hidden;
+        }
+
+        .task summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 12px 14px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: #111827;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .task summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .task-body {
+            padding: 12px 14px;
+        }
+
+        .meta {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 2px 0 10px;
+        }
+
+        .role {
+            font-size: 11px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 3px 8px;
+            white-space: nowrap;
+            color: var(--muted);
+        }
+
+        .role.a {
+            border-color: var(--a);
+            color: var(--a);
+        }
+
+        .role.b {
+            border-color: var(--b);
+            color: var(--b);
+        }
+
+        .role.c {
+            border-color: var(--c);
+            color: var(--c);
+        }
+
+        .role.d {
+            border-color: var(--d);
+            color: var(--d);
+        }
+
+        .role.e {
+            border-color: var(--e);
+            color: var(--e);
+        }
+
+        .role.f {
+            border-color: var(--f);
+            color: var(--f);
+        }
+
+        .checkline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 10px 0 4px;
+            font-size: 14px;
+        }
+
+        .checkline input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #22c55e;
+            cursor: pointer;
+        }
+
+        .checkline label {
+            cursor: pointer;
+        }
+
+        .task.done summary {
+            border-bottom-color: #244638;
+            background: #10291f;
+        }
+
+        .task.done .task-label {
+            color: #86efac;
+            text-decoration: line-through;
+            text-decoration-thickness: 2px;
+        }
+
+        h3,
+        h4 {
+            margin-top: 16px;
+            margin-bottom: 6px;
+        }
+
+        ul,
+        ol {
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+
+        li {
+            margin: 4px 0;
+        }
+
+        pre {
+            margin: 8px 0;
+            background: #0b1220;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 10px;
+            overflow-x: auto;
+            position: relative;
+            font-family: var(--mono);
+            font-size: 12px;
+            line-height: 1.5;
+            color: #cfe8ff;
+        }
+
+        code {
+            font-family: var(--mono);
+            background: #0b1220;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 1px 5px;
+            font-size: 12px;
+        }
+
+        .copy {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            border: 1px solid var(--line);
+            background: #172031;
+            color: var(--text);
+            border-radius: 6px;
+            font-size: 11px;
+            padding: 4px 7px;
+            cursor: pointer;
+        }
+
+        .copy:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            border: 1px solid var(--line);
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #0b1220;
+            color: #bae6fd;
+        }
+
+        .footer-actions {
+            position: fixed;
+            bottom: 12px;
+            right: 14px;
+            display: flex;
+            gap: 8px;
+            z-index: 20;
+        }
+
+        .btn {
+            border: 1px solid var(--line);
+            background: #0b1220;
+            color: var(--text);
+            border-radius: 10px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        @media (max-width: 1100px) {
+            .app {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                height: auto;
+            }
+
+            .footer-actions {
+                position: static;
+                margin: 16px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">Solo Capstone Command Center</div>
+            <div class="sub">Single-person interactive master guide</div>
+
+            <div class="progress-wrap">
+                <div class="progress-text">
+                    <span>Overall Progress</span>
+                    <span id="progressLabel">0 / 0</span>
+                </div>
+                <div class="bar"><span id="progressBar"></span></div>
+            </div>
+
+            <input id="searchBox" class="search" type="search" placeholder="Filter tasks, commands, prompts..." />
+
+            <nav class="nav" id="nav">
+                <h3>Core</h3>
+                <a href="#overview">Overview</a>
+                <a href="#preproject">Pre-Project Setup</a>
+                <a href="#preflight">Daily Preflight</a>
+                <a href="#lanes">Human vs Agent Lane</a>
+
+                <h3>Execution</h3>
+                <a href="#day1">Day 1 - Spec Foundation</a>
+                <a href="#day2">Day 2 - Implementation Start</a>
+                <a href="#day3">Day 3 - Hardening and Tests</a>
+                <a href="#day4">Day 4 - Evidence and Story</a>
+                <a href="#day5">Day 5 - Final Demo and Release</a>
+
+                <h3>Reference</h3>
+                <a href="#role-checklists">Role Completion Checklists</a>
+                <a href="#tips">Success Tips by Role</a>
+                <a href="#appendix">Appendix</a>
+            </nav>
+        </aside>
+
+        <main class="main" id="main">
+            <section id="overview" class="header searchable">
+                <h1>Capstone 5-Day Solo Master Playbook</h1>
+                <p>
+                    This interactive guide is designed for one person executing the full capstone end-to-end.
+                    It preserves detailed instructions, commands, prompts, validation criteria, coaching notes,
+                    and gate checks from the original playbook and role documents.
+                </p>
+                <div class="quick">
+                    <span class="chip a">Role A: Architect</span>
+                    <span class="chip b">Role B: Developer</span>
+                    <span class="chip c">Role C: Resilience</span>
+                    <span class="chip d">Role D: QA</span>
+                    <span class="chip e">Role E: DevOps/SRE</span>
+                    <span class="chip f">Role F: Presentation</span>
+                </div>
+                <div class="note good">
+                    Start each session by pasting your full context into Copilot Chat, then run daily preflight before
+                    any task.
+                </div>
+            </section>
+
+            <section id="preproject" class="section searchable">
+                <h2 class="title">Pre-Project Setup</h2>
+                <div class="content">
+                    <p>Use the setup guide and complete all checks before Day 1. Time investment: 1-2 hours one time.
+                    </p>
+
+                    <details class="task" open>
+                        <summary>
+                            <span class="task-label">Pre-Day-1 verification checklist (required)</span>
+                            <span class="role b">Original: Role B + Playbook</span>
+                        </summary>
+                        <div class="task-body">
+                            <ul>
+                                <li>All team members have repo access</li>
+                                <li>Python 3.10+ installed</li>
+                                <li>OpenSpec installed (1.2.0+)</li>
+                                <li>Dependencies synced with UV</li>
+                                <li>OPENAI_API_KEY configured</li>
+                                <li>AI_MODEL set to openai:gpt-5.4-mini (or approved alternative)</li>
+                                <li>GitHub Copilot enabled in Agent Mode</li>
+                                <li>Capstone rubric reviewed</li>
+                            </ul>
+                            <h4>Commands</h4>
+                            <pre><button class="copy">Copy</button><code>uv sync</code></pre>
+                            <h4>Credential configuration</h4>
+                            <pre><button class="copy">Copy</button><code>OPENAI_API_KEY=&lt;your_real_key&gt;
+AI_MODEL=openai:gpt-5.4-mini</code></pre>
+                            <div class="note warn">If any checklist item fails, stop and fix before continuing.</div>
+                            <div class="checkline">
+                                <input type="checkbox" data-task-id="preproject-verify" id="preproject-verify" />
+                                <label for="preproject-verify">Completed pre-project setup and validation</label>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section id="preflight" class="section searchable">
+                <h2 class="title">Daily Startup Ritual and Preflight</h2>
+                <div class="content">
+                    <p>Run this at the start of every day. Do not proceed if any check is red.</p>
+                    <pre><button class="copy">Copy</button><code>$changeId = Get-ChildItem openspec/changes -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty Name
+Write-Host "Active change id: $changeId"
+Get-Location
+git branch --show-current
+Test-Path .github/workflows/ci.yml</code></pre>
+                    <h4>Expected outcomes</h4>
+                    <ol>
+                        <li>$changeId is not empty</li>
+                        <li>Current directory is project root</li>
+                        <li>Branch is correct (main or team branch)</li>
+                        <li>CI workflow file exists</li>
+                    </ol>
+                    <div class="note bad">If preflight fails: fix it first. Never continue with invalid preflight.</div>
+                    <div class="checkline">
+                        <input type="checkbox" data-task-id="daily-preflight" id="daily-preflight" />
+                        <label for="daily-preflight">Ran today's preflight and all checks passed</label>
+                    </div>
+                </div>
+            </section>
+
+            <section id="lanes" class="section searchable">
+                <h2 class="title">Human Lane vs Agent Lane</h2>
+                <div class="content">
+                    <h3>Human lane (must approve)</h3>
+                    <ol>
+                        <li>Scope and non-goal lock</li>
+                        <li>Proposal approval before apply</li>
+                        <li>Verify and archive approval</li>
+                        <li>Go/no-go final decision</li>
+                        <li>Final demo sign-off</li>
+                    </ol>
+
+                    <h3>Agent and tool lane</h3>
+                    <ol>
+                        <li>Draft specs, code scaffolds, tests, evidence docs</li>
+                        <li>Run command loops and validations</li>
+                        <li>Produce evidence and risk summaries for review</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section id="day1" class="section searchable">
+                <h2 class="title">Day 1 - Spec Foundation and Constraints Lock</h2>
+                <div class="content">
+                    <div class="note">
+                        Goal: produce one approved written plan defining scope, constraints, and measurable tasks.
+                        Success criteria: problem clear, in/out scope clear, 10-20 measurable tasks, each task mapped to
+                        files and success condition.
+                    </div>
+
+                    <details class="task" open>
+                        <summary><span class="task-label">A0.1 Initialize OpenSpec infrastructure</span><span
+                                class="role a">Role A</span></summary>
+                        <div class="task-body">
+                            <div class="meta">ETA: 10m</div>
+                            <pre><button class="copy">Copy</button><code>openspec --version
+openspec init
+openspec config profile expanded</code></pre>
+                            <h4>Validation</h4>
+                            <pre><button class="copy">Copy</button><code>Get-ChildItem openspec</code></pre>
+                            <p>Pass if config.yaml, specs/, changes/ exist.</p>
+                            <div class="checkline"><input type="checkbox" data-task-id="d1-a01" id="d1-a01" /><label
+                                    for="d1-a01">Completed A0.1 and validated OpenSpec structure</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">A0.2 Review constraints and baseline models</span><span
+                                class="role a">Role A</span></summary>
+                        <div class="task-body">
+                            <div class="meta">ETA: 20m</div>
+                            <ol>
+                                <li>Review .github/copilot-instructions.md</li>
+                                <li>Review .github/instructions/api.instructions.md</li>
+                                <li>Review .github/instructions/testing.instructions.md</li>
+                                <li>Review AGENTS.md</li>
+                                <li>Review src/models/decision.py</li>
+                                <li>Review src/models/tooling.py</li>
+                            </ol>
+                            <p>Document 2-3 constraints per file and identify conflicts.</p>
+                            <div class="checkline"><input type="checkbox" data-task-id="d1-a02" id="d1-a02" /><label
+                                    for="d1-a02">Completed A0.2 with written constraints summary</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">A0.3 Define scenario statement and lock baseline
+                                contracts</span><span class="role a">Role A</span></summary>
+                        <div class="task-body">
+                            <div class="meta">ETA: 25m</div>
+                            <p>Open a fresh Copilot Chat window and use the prompt below.</p>
+                            <pre><button class="copy">Copy</button><code>You are an expert Solutions Architect specializing in specification-driven design and AI system contracts.
+Your task is to review and lock the control baseline that governs all downstream implementation.
+
+CONSTRAINT FILES:
+[Paste .github/copilot-instructions.md, api.instructions.md, testing.instructions.md, AGENTS.md]
+
+BASELINE MODELS:
+[Paste src/models/decision.py and src/models/tooling.py]
+
+TEAM SCOPE:
+[Describe team size, availability, and demo time constraints]
+
+Your task:
+1. Identify what control constraints are already in place
+2. Note any conflicts between constraints and baseline models
+3. Define what the scenario statement should cover
+4. List constraints requiring specification design decisions
+
+Generate:
+- Controls summary (2-3 sentences)
+- Scenario statement for docs/demo-script.md
+- List of specification decisions needed (3-5)
+
+Format: clear, specific, tied to actual files.</code></pre>
+                            <p>Update docs/demo-script.md and docs/ai-practice-log.md. Validate in-scope and
+                                out-of-scope are explicit.</p>
+                            <div class="checkline"><input type="checkbox" data-task-id="d1-a03" id="d1-a03" /><label
+                                    for="d1-a03">Completed A0.3 and documented scenario statement</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">Gate: Scope and scenario approval</span><span
+                                class="role a">Role A + Human Gate</span></summary>
+                        <div class="task-body">
+                            <p>Do not continue to Phase 1 until scope and scenario are approved.</p>
+                            <div class="checkline"><input type="checkbox" data-task-id="d1-gate0" id="d1-gate0" /><label
+                                    for="d1-gate0">Scope and scenario approved</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">A1.1 Explore current behavior and gap list</span><span
+                                class="role a">Role A</span></summary>
+                        <div class="task-body">
+                            <div class="meta">ETA: 20m</div>
+                            <pre><button class="copy">Copy</button><code>/opsx-explore</code></pre>
+                            <p>Pass if at least 5 observed gaps tied to current files are reported.</p>
+                            <div class="checkline"><input type="checkbox" data-task-id="d1-a11" id="d1-a11" /><label
+                                    for="d1-a11">Completed A1.1 gap analysis</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">A1.2 Generate proposal, design, and tasks</span><span
+                                class="role a">Role A</span></summary>
+                        <div class="task-body">
+                            <div class="meta">ETA: 40m</div>
+                            <pre><button class="copy">Copy</button><code>/opsx-propose</code></pre>
+                            <h4>Validate files</h4>
+                            <pre><button class="copy">Copy</button><code>$changeId = Get-ChildItem openspec/changes -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty Name
+Get-Content "openspec/changes/$changeId/proposal.md" | Select-Object -First 20
+Get-Content "openspec/changes/$changeId/design.md" | Select-Object -First 20
+Get-Content "openspec/changes/$changeId/tasks.md" | Select-Object -First 30</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d1-a12" id="d1-a12" /><label
+                                    for="d1-a12">Completed A1.2 and validated proposal/design/tasks</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">A1.3 Add measurable acceptance criteria per task</span><span
+                                class="role a">Role A</span></summary>
+                        <div class="task-body">
+                            <div class="meta">ETA: 20m</div>
+                            <p>Ensure every task has specific done-when checks (tests, file checks, endpoints, lint
+                                checks).</p>
+                            <div class="checkline"><input type="checkbox" data-task-id="d1-a13" id="d1-a13" /><label
+                                    for="d1-a13">Completed A1.3 measurable acceptance criteria</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">Gate: Proposal approval before apply</span><span
+                                class="role a">Role A + Human Gate</span></summary>
+                        <div class="task-body">
+                            <p>Do not proceed to Day 2 until proposal is approved.</p>
+                            <div class="checkline"><input type="checkbox" data-task-id="d1-gate1" id="d1-gate1" /><label
+                                    for="d1-gate1">Proposal approved by gate owner</label></div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section id="day2" class="section searchable">
+                <h2 class="title">Day 2 - Implementation and Resilience Start</h2>
+                <div class="content">
+                    <details class="task" open>
+                        <summary><span class="task-label">B0.1 Prepare local environment and dependencies</span><span
+                                class="role b">Role B</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+pytest -q</code></pre>
+                            <pre><button class="copy">Copy</button><code>You are an expert AI Agent Implementation Engineer responsible for making this repository runnable,
+repeatable, and ready for implementation work.
+
+PROJECT BASELINE:
+[Paste requirements.txt and setup notes]
+
+CURRENT ENVIRONMENT STATUS:
+[Paste venv, pip, pytest output]
+
+Your task:
+1. Verify environment setup is complete and reproducible
+2. Identify missing packages/version conflicts/import-path issues
+3. Produce troubleshooting checklist for top 3 setup failures
+4. Confirm baseline run commands and expected outputs
+
+Generate:
+- Environment readiness summary
+- Setup checklist
+- Troubleshooting section</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d2-b01" id="d2-b01" /><label
+                                    for="d2-b01">Completed B0.1 environment readiness</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">B1.1 Execute approved spec tasks into source files</span><span
+                                class="role b">Role B</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>/opsx-apply</code></pre>
+                            <h4>Validation</h4>
+                            <pre><button class="copy">Copy</button><code>pytest -q
+uvicorn src.main:app --reload</code></pre>
+                            <p>Expected touched files: src/agent_core.py, src/main.py, src/models/decision.py,
+                                src/models/tooling.py, src/deps.py.</p>
+                            <pre><button class="copy">Copy</button><code>You are an expert AI Agent Implementation Engineer. Your task is to implement approved scope exactly
+as defined by specification artifacts.
+
+APPROVED TASKS:
+[Paste openspec/changes/&lt;change-id&gt;/tasks.md]
+
+APPROVED DESIGN CONSTRAINTS:
+[Paste relevant sections of openspec/changes/&lt;change-id&gt;/design.md]
+
+CURRENT CODEBASE SNAPSHOT:
+[Paste key sections of src/agent_core.py, src/main.py, src/models/decision.py, src/models/tooling.py]
+
+Your task:
+1. Implement tasks in order with minimal drift
+2. Preserve schemas and response contracts exactly
+3. Keep changes incremental and test after each logical unit
+4. Flag ambiguity or conflict instead of guessing
+
+For each completed task, provide:
+- Changed file(s)
+- What was implemented
+- Validation evidence</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d2-b11" id="d2-b11" /><label
+                                    for="d2-b11">Completed B1.1 implementation apply</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">B1.2 Resume interrupted apply if needed</span><span
+                                class="role b">Role B</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>/opsx-continue</code></pre>
+                            <p>Use only if apply ended early. Validate only pending tasks were touched.</p>
+                            <div class="checkline"><input type="checkbox" data-task-id="d2-b12" id="d2-b12" /><label
+                                    for="d2-b12">Completed B1.2 continue check (or marked N/A)</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">C0.1 Define failure policy before resilience
+                                coding</span><span class="role c">Role C</span></summary>
+                        <div class="task-body">
+                            <ol>
+                                <li>Open proposal.md and design.md under active change</li>
+                                <li>Document at least 4 failure scenarios</li>
+                                <li>For each: timeout, retry rule, fallback, logging format</li>
+                                <li>Write policy into docs/rapid-peer-review.md</li>
+                            </ol>
+                            <pre><button class="copy">Copy</button><code>You are helping Role C define failure policy.
+Use proposal.md and design.md.
+For each major failure scenario, produce:
+1) timeout value
+2) retry rule
+3) fallback behavior
+4) log message format
+Keep language simple and operational.</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d2-c01" id="d2-c01" /><label
+                                    for="d2-c01">Completed C0.1 failure policy</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">E0.1 Validate runtime and CI baseline</span><span
+                                class="role e">Role E</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+pytest -q
+uvicorn src.main:app --reload
+Test-Path .github/workflows/ci.yml</code></pre>
+                            <p>Pass if app boots, tests collect, CI workflow exists and references pytest.</p>
+                            <div class="checkline"><input type="checkbox" data-task-id="d2-e01" id="d2-e01" /><label
+                                    for="d2-e01">Completed E0.1 runtime + CI baseline</label></div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section id="day3" class="section searchable">
+                <h2 class="title">Day 3 - Feature Hardening and Quality Testing</h2>
+                <div class="content">
+                    <details class="task" open>
+                        <summary><span class="task-label">B2.1 Integrate guardrails and harden error
+                                handling</span><span class="role b">Role B</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>pytest -q
+uvicorn src.main:app --reload</code></pre>
+                            <pre><button class="copy">Copy</button><code>You are an expert AI Agent Implementation Engineer focused on runtime hardening and contract-safe behavior.
+
+APPROVED CONTRACTS:
+[Paste schema and guardrail requirements from design.md/tasks.md]
+
+CURRENT IMPLEMENTATION:
+[Paste key sections of src/agent_core.py, src/main.py, src/models/decision.py]
+
+GUARDRAIL LOCATION:
+src/guardrails/pipeline.py
+
+Your task:
+1. Show guardrail wrapping per agent function
+2. Verify error paths return valid schema
+3. Ensure no silent failures or partial responses
+4. Add logging at guardrail entry/exit points
+
+Output:
+- Code changes for hardening
+- Guardrail tests</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d3-b21" id="d3-b21" /><label
+                                    for="d3-b21">Completed B2.1 guardrail hardening</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">C1.1 Build safe execution flow before advanced
+                                controls</span><span class="role c">Role C</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>/opsx-apply
+Get-Content openspec/changes/&lt;change-id&gt;/tasks.md
+pytest -q --collect-only</code></pre>
+                            <p>Ensure explicit step order and no cross-step state corruption in src/agent_core.py.</p>
+                            <pre><button class="copy">Copy</button><code>You are acting as Role C (Reliability and Resilience Engineer).
+I need a safe orchestration skeleton in src/agent_core.py.
+
+Constraints:
+1. Keep step order explicit and readable.
+2. One step failure must not corrupt next step input.
+3. Keep input/output contracts explicit between steps.
+4. Add minimal logging at step start/end/failure.
+5. Keep code simple and testable.
+
+Reference files:
+- openspec/changes/&lt;change-id&gt;/design.md
+- openspec/changes/&lt;change-id&gt;/tasks.md
+
+Output:
+1. Proposed class/method structure
+2. Exact code changes for src/agent_core.py
+3. Validation steps (pytest -q --collect-only and one happy-path test)</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d3-c11" id="d3-c11" /><label
+                                    for="d3-c11">Completed C1.1 safe orchestration flow</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">C2.1 Implement timeout and retry only</span><span
+                                class="role c">Role C</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code># baseline
+pytest -q
+
+# focused
+pytest tests/test_resilience.py -v
+
+# full suite
+pytest -q</code></pre>
+                            <pre><button class="copy">Copy</button><code>You are helping Role C implement timeout and retry safely.
+Implement only timeout + retry first.
+
+Requirements:
+1. Timeout on risky tool calls
+2. Retry only transient errors, max 3 attempts
+3. Backoff: 1s then 2s
+4. Log attempt number and failure reason
+5. Keep output schema unchanged
+
+Return:
+- Exact code edits
+- Minimal test list
+- What NOT to change yet (fallback/idempotency)</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d3-c21" id="d3-c21" /><label
+                                    for="d3-c21">Completed C2.1 timeout + retry</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">C2.2 Implement fallback only</span><span class="role c">Role
+                                C</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>You are implementing fallback only.
+If retries fail, return safe schema-valid response.
+Include fallback reason in rationale.
+Do not change retry policy in this step.
+Give exact code edits and one focused fallback test.</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d3-c22" id="d3-c22" /><label
+                                    for="d3-c22">Completed C2.2 fallback</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">C2.3 Implement idempotency only</span><span
+                                class="role c">Role C</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>Implement idempotency only.
+Identify side-effect paths and prevent duplicate side effects for repeated same request.
+Use simple idempotency key approach.
+If any path cannot be safely idempotent, list residual risk text for docs/rapid-peer-review.md.
+Provide exact code edits and one idempotency test.</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d3-c23" id="d3-c23" /><label
+                                    for="d3-c23">Completed C2.3 idempotency</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">C2.4 Build resilience test suite and coverage
+                                evidence</span><span class="role c">Role C</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>Create/extend tests/test_resilience.py with:
+1) timeout -&gt; fallback schema valid
+2) transient failure -&gt; retries then success
+3) retry limit reached -&gt; fallback
+4) repeated request -&gt; no duplicate side effect
+5) all failure paths preserve required fields</code></pre>
+                            <pre><button class="copy">Copy</button><code>pytest tests/test_resilience.py -v
+pytest -q
+pytest --cov=src --cov-report=term-missing</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d3-c24" id="d3-c24" /><label
+                                    for="d3-c24">Completed C2.4 resilience tests + coverage</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">D0.1 Build test matrix with rubric traceability</span><span
+                                class="role d">Role D</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>/opsx-explore</code></pre>
+                            <pre><button class="copy">Copy</button><code>You are an expert Quality Assurance and Test Automation Engineer.
+Build a complete risk-driven test strategy mapped to acceptance criteria and rubric evidence.
+
+ACCEPTANCE CRITERIA:
+[Paste tasks.md + proposal.md sections]
+
+SYSTEM CONTRACTS:
+[Paste design.md schema, guardrail, endpoint behavior]
+
+RUBRIC TARGETS:
+[Paste rubric categories]
+
+Generate:
+- QA test matrix (objective, type, owner, priority, evidence target)
+- Top 5 risk areas and test mitigation
+- First-pass execution plan
+- Test naming guidance tied to evidence claims</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d3-d01" id="d3-d01" /><label
+                                    for="d3-d01">Completed D0.1 test matrix</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">D1.1 Author and run unit/integration tests</span><span
+                                class="role d">Role D</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>pytest -q
+pytest -q --tb=short</code></pre>
+                            <p>Target files: tests/test_decision_model.py, tests/test_guardrails.py,
+                                tests/test_tools.py, tests/test_health.py.</p>
+                            <pre><button class="copy">Copy</button><code>You are an expert QA engineer authoring deterministic tests.
+
+TEST TARGET FILES:
+[Paste src/models/decision.py, src/guardrails/pipeline.py, src/main.py, tool integrations]
+
+ACCEPTANCE CRITERIA:
+[Paste relevant tasks.md criteria]
+
+CURRENT TEST STATUS:
+[Paste pytest output]
+
+Your task:
+1. Author unit + integration tests for schema, guardrails, tools, health
+2. Cover valid and invalid inputs with explicit outcomes
+3. Avoid flaky behavior
+4. Name tests as evidence statements
+
+Generate:
+- Test code updates
+- Rationale per test group
+- Execution summary</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d3-d11" id="d3-d11" /><label
+                                    for="d3-d11">Completed D1.1 test authoring and execution</label></div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section id="day4" class="section searchable">
+                <h2 class="title">Day 4 - Evidence, Story Design, and Release Prep</h2>
+                <div class="content">
+                    <details class="task" open>
+                        <summary><span class="task-label">A2.1 Contract enforcement review against design</span><span
+                                class="role a">Role A</span></summary>
+                        <div class="task-body">
+                            <ol>
+                                <li>Schema changes match design contracts</li>
+                                <li>Guardrail implementation structure is consistent</li>
+                                <li>Tool I/O contracts are explicit</li>
+                                <li>Test naming aligns with design intent</li>
+                            </ol>
+                            <div class="note warn">If violations exist, block progression and log mismatch in
+                                docs/rapid-peer-review.md.</div>
+                            <div class="checkline"><input type="checkbox" data-task-id="d4-a21" id="d4-a21" /><label
+                                    for="d4-a21">Completed A2.1 contract enforcement review</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">A3.1 Verify spec-to-code alignment</span><span
+                                class="role a">Role A</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>/opsx-verify</code></pre>
+                            <p>Expect verification.md and evidence docs updates. Ensure every task maps to test/code
+                                evidence.</p>
+                            <div class="checkline"><input type="checkbox" data-task-id="d4-a31" id="d4-a31" /><label
+                                    for="d4-a31">Completed A3.1 verify</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">A3.2 Archive finalized change</span><span class="role a">Role
+                                A</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>/opsx-archive</code></pre>
+                            <p>Expect finalized artifacts merged to openspec/specs and archive timestamps logged.</p>
+                            <div class="checkline"><input type="checkbox" data-task-id="d4-a32" id="d4-a32" /><label
+                                    for="d4-a32">Completed A3.2 archive</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">E1.1 Validate endpoint contracts and safeguards</span><span
+                                class="role e">Role E</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>pytest -q
+uvicorn src.main:app --reload
+curl -X GET http://localhost:8000/health
+curl -X GET http://localhost:8000/docs
+curl -X POST http://localhost:8000/inference -H "Content-Type: application/json" -d '{"valid":"payload"}'
+curl -X POST http://localhost:8000/inference -H "Content-Type: application/json" -d '{"invalid":"payload"}'</code></pre>
+                            <p>Confirm happy-path schema and invalid-input status behavior are contract-compliant.</p>
+                            <div class="checkline"><input type="checkbox" data-task-id="d4-e11" id="d4-e11" /><label
+                                    for="d4-e11">Completed E1.1 endpoint validation</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">E2.1 Prove CI truthfulness (break-and-revert)</span><span
+                                class="role e">Role E</span></summary>
+                        <div class="task-body">
+                            <ol>
+                                <li>Confirm CI workflow includes pytest</li>
+                                <li>Push passing commit and verify CI passes</li>
+                                <li>Intentionally break one test, push, verify CI fails</li>
+                                <li>Revert break, push, verify CI passes again</li>
+                            </ol>
+                            <pre><button class="copy">Copy</button><code>name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - run: pip install -r requirements.txt
+      - run: pytest -q</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d4-e21" id="d4-e21" /><label
+                                    for="d4-e21">Completed E2.1 CI truthfulness validation</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">D2.1 Capture evidence and draft recommendation
+                                package</span><span class="role d">Role D</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>pytest -q
+uvicorn src.main:app --reload</code></pre>
+                            <p>Update docs/rapid-peer-review.md, docs/go-no-go-checklist.md,
+                                docs/rubric-evidence-map.md.</p>
+                            <pre><button class="copy">Copy</button><code>You are an expert QA engineer preparing evidence for release governance.
+
+TEST EXECUTION OUTPUT:
+[Paste pytest + coverage output]
+
+TEST ARTIFACTS:
+[Paste key test assertions]
+
+GOVERNANCE DOCS:
+[Paste current rapid-peer-review.md]
+
+Your task:
+1. Summarize pass rate, coverage, test count
+2. Identify critical issues and risk gaps
+3. Assess confidence level
+4. Propose preliminary go/no-go
+
+Generate:
+- Test metrics summary
+- Issue list with severity and owner
+- Risk assessment with mitigations
+- Confidence statement and recommendation</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d4-d21" id="d4-d21" /><label
+                                    for="d4-d21">Completed D2.1 evidence package</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">F0.1 Story framing and evidence mapping</span><span
+                                class="role f">Role F</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>/opsx-explore</code></pre>
+                            <pre><button class="copy">Copy</button><code>You are an expert Technical Product Storytelling Lead.
+Define a compelling 5-minute capstone narrative that is evidence-backed and rubric-aligned.
+
+INPUT EVIDENCE:
+[Paste key proof points from docs/rubric-evidence-map.md and docs/demo-script.md]
+
+AUDIENCE AND TIMEBOX:
+[Describe evaluators and strict 5-minute timing constraints]
+
+Your task:
+1. Build story arc: problem -&gt; approach -&gt; proof -&gt; outcome
+2. Map each major claim to concrete evidence source(s)
+3. Prioritize clarity for non-engineers while preserving credibility
+
+Generate:
+- Story outline with section timing
+- Claim-to-evidence mapping table
+- Top 3 narrative risks and mitigations</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d4-f01" id="d4-f01" /><label
+                                    for="d4-f01">Completed F0.1 story framing</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">A4.1 Finalize architecture narrative for demo</span><span
+                                class="role a">Role A</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>Role A, finalize your architecture story for the 5-minute demo.
+
+KEY DECISIONS MADE:
+[List 3-4 major design decisions and tradeoffs]
+
+EVIDENCE SOURCES:
+[Cite proposal.md, design.md, verification.md, test results]
+
+Your task:
+1. Write a 2-minute narrative: problem -&gt; decision -&gt; outcome
+2. Highlight one tradeoff accepted
+3. Add evidence references for every major claim</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d4-a41" id="d4-a41" /><label
+                                    for="d4-a41">Completed A4.1 architecture narrative</label></div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section id="day5" class="section searchable">
+                <h2 class="title">Day 5 - Final Demo, Rehearsal, and Release</h2>
+                <div class="content">
+                    <details class="task" open>
+                        <summary><span class="task-label">B3.1 Resolve QA and CI defects, produce implementation
+                                evidence</span><span class="role b">Role B</span></summary>
+                        <div class="task-body">
+                            <ol>
+                                <li>Reproduce each defect locally with exact failing command</li>
+                                <li>Fix root cause in implementation, not tests</li>
+                                <li>Re-run failing test and full suite</li>
+                                <li>Log what changed and why</li>
+                            </ol>
+                            <pre><button class="copy">Copy</button><code>pytest -q</code></pre>
+                            <pre><button class="copy">Copy</button><code>You are Role B addressing QA defects and providing clean handoff evidence.
+
+DEFECTS FROM ROLE D:
+[Paste failing tests and issue list]
+
+CURRENT IMPLEMENTATION:
+[Paste relevant source files]
+
+APPROVED CONTRACTS:
+[Paste schema and guardrail constraints]
+
+Your task:
+1. Root-cause each failing test
+2. Propose minimal fix preserving contracts
+3. Show pass evidence after each fix
+4. Log before/after behavior and why</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d5-b31" id="d5-b31" /><label
+                                    for="d5-b31">Completed B3.1 QA defect resolution</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">D3.1 Deliver final go/no-go recommendation</span><span
+                                class="role d">Role D</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>## Final Go/No-Go Recommendation
+
+Decision: GO / NO-GO / GO-WITH-CONDITIONS
+
+Rationale:
+[2-3 sentences summarizing key evidence]
+
+Evidence Sources:
+- Test Results
+- Critical Issues
+- Risk Assessment
+
+If NO-GO:
+[List blockers and owners]
+
+If GO-WITH-CONDITIONS:
+[List conditions required]
+
+Confidence Level: High / Medium / Low
+Signed by: [Name/Role]</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d5-d31" id="d5-d31" /><label
+                                    for="d5-d31">Completed D3.1 final recommendation</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">E3.1 Demo environment readiness and fallback</span><span
+                                class="role e">Role E</span></summary>
+                        <div class="task-body">
+                            <h4>Demo startup checklist</h4>
+                            <ul>
+                                <li>App starts in under 10 seconds</li>
+                                <li>/health under 2 seconds</li>
+                                <li>/docs loads</li>
+                                <li>Main endpoint under 5 seconds typical case</li>
+                                <li>Error responses remain schema-compliant</li>
+                            </ul>
+                            <pre><button class="copy">Copy</button><code>.\.venv\Scripts\Activate.ps1
+Write-Host "Starting FastAPI app..."
+uvicorn src.main:app --reload --port 8000
+curl -X GET http://localhost:8000/health</code></pre>
+                            <p>Fallback plan: pre-recorded output, pre-staged curl commands, docs walkthrough.</p>
+                            <div class="checkline"><input type="checkbox" data-task-id="d5-e31" id="d5-e31" /><label
+                                    for="d5-e31">Completed E3.1 demo environment and fallback prep</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">F1.1 Build presentation package (5-7 slides)</span><span
+                                class="role f">Role F</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>/opsx-continue</code></pre>
+                            <pre><button class="copy">Copy</button><code>You are an expert Demo Presentation Architect.
+Convert technical delivery into a reviewer-ready slide narrative.
+
+STORY OUTLINE:
+[Paste docs/demo-script.md]
+
+TECHNICAL EVIDENCE SOURCES:
+[Paste key file/test references from Roles A-E]
+
+TEAM HANDOFF ORDER:
+[Describe presenter sequence]
+
+Your task:
+1. Design 5-7 slides, one core message per slide
+2. Attach explicit proof references to each major claim
+3. Write transitions for smooth handoffs
+4. Keep language accessible for mixed audience
+
+Generate:
+- Slide-by-slide content plan
+- Speaker notes with transitions
+- Evidence callouts per slide</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d5-f11" id="d5-f11" /><label
+                                    for="d5-f11">Completed F1.1 slide and notes package</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">F2.1 Run timed rehearsal and finalize Q&A</span><span
+                                class="role f">Role F</span></summary>
+                        <div class="task-body">
+                            <ul>
+                                <li>Run full script aloud</li>
+                                <li>Keep total under 5 minutes</li>
+                                <li>Validate transitions and fallback handoff</li>
+                                <li>Prepare evidence-backed Q&A answers</li>
+                            </ul>
+                            <pre><button class="copy">Copy</button><code>pytest -q
+uvicorn src.main:app --reload</code></pre>
+                            <pre><button class="copy">Copy</button><code>You are an expert Demo Coach hardening delivery timing and failure recovery.
+
+CURRENT SCRIPT:
+[Paste docs/demo-script.md]
+
+LIVE DEMO PATH:
+[Paste commands and expected outputs]
+
+KNOWN WEAK AREAS:
+[Paste sections that overrun or lack evidence]
+
+Your task:
+1. Tighten script to 3-5 minutes
+2. Generate evaluator Q&A with evidence anchors
+3. Produce fallback transition lines
+4. Preserve confidence under disruption
+
+Generate:
+- Revised timed script
+- Q&A prep sheet
+- Fallback transitions for top 3 disruptions</code></pre>
+                            <div class="checkline"><input type="checkbox" data-task-id="d5-f21" id="d5-f21" /><label
+                                    for="d5-f21">Completed F2.1 rehearsal and Q&A prep</label></div>
+                        </div>
+                    </details>
+
+                    <details class="task">
+                        <summary><span class="task-label">F3.1 Final package handoff and sign-off checklist</span><span
+                                class="role f">Role F</span></summary>
+                        <div class="task-body">
+                            <pre><button class="copy">Copy</button><code>/opsx-verify</code></pre>
+                            <p>Finalize docs/demo-script.md, docs/rubric-evidence-map.md, docs/go-no-go-checklist.md.
+                            </p>
+                            <h4>Gate sequence</h4>
+                            <ol>
+                                <li>Gate 1: Human owner approves final D recommendation</li>
+                                <li>Gate 2: Human owner + F approve demo and fallback</li>
+                                <li>Gate 3: Human owner final release approval</li>
+                            </ol>
+                            <div class="note good">Do not skip gate order.</div>
+                            <div class="checkline"><input type="checkbox" data-task-id="d5-f31" id="d5-f31" /><label
+                                    for="d5-f31">Completed F3.1 final package + all gate approvals</label></div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section id="role-checklists" class="section searchable">
+                <h2 class="title">Role Completion Checklists (for solo use)</h2>
+                <div class="content">
+                    <p>As a solo operator, complete every checklist fully.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Role</th>
+                                <th>Must be complete before final release</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Role A</td>
+                                <td>Scope/non-goals approved, proposal/design/tasks approved, measurable criteria,
+                                    contracts matched, archive complete, architecture narrative finalized</td>
+                            </tr>
+                            <tr>
+                                <td>Role B</td>
+                                <td>Environment ready, tasks implemented, tests passing, guardrails integrated, error
+                                    handling hardened, QA defects resolved</td>
+                            </tr>
+                            <tr>
+                                <td>Role C</td>
+                                <td>Failure policy approved, safe orchestration, timeout/retry/fallback/idempotency +
+                                    tests, residual risk documented</td>
+                            </tr>
+                            <tr>
+                                <td>Role D</td>
+                                <td>Test matrix complete, tests passing, evidence package complete, final go/no-go
+                                    delivered</td>
+                            </tr>
+                            <tr>
+                                <td>Role E</td>
+                                <td>Runtime stable, endpoints validated, CI truthfulness proven, demo fallback
+                                    documented</td>
+                            </tr>
+                            <tr>
+                                <td>Role F</td>
+                                <td>Story outline, evidence mapping, slide deck, rehearsal under 5 minutes, Q&A prep,
+                                    final sign-off</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="tips" class="section searchable">
+                <h2 class="title">Success Tips by Role</h2>
+                <div class="content">
+                    <h3>Role A</h3>
+                    <ol>
+                        <li>Lock controls early</li>
+                        <li>Write scenario, not implementation details</li>
+                        <li>Make tasks specific and testable</li>
+                        <li>Treat spec as source of truth</li>
+                        <li>Archive finalized specs promptly</li>
+                    </ol>
+
+                    <h3>Role B</h3>
+                    <ol>
+                        <li>Follow tasks in order</li>
+                        <li>Make incremental changes with tests after each</li>
+                        <li>Do not change contracts without review</li>
+                        <li>Log reasoning for non-obvious decisions</li>
+                    </ol>
+
+                    <h3>Role C</h3>
+                    <ol>
+                        <li>Policy first, code second</li>
+                        <li>One resilience control at a time</li>
+                        <li>Test failure paths deliberately</li>
+                        <li>Document residual risk clearly</li>
+                    </ol>
+
+                    <h3>Role D</h3>
+                    <ol>
+                        <li>Prioritize risk-driven tests</li>
+                        <li>Test contracts and error paths, not internals</li>
+                        <li>Keep evidence traceable to outputs</li>
+                    </ol>
+
+                    <h3>Role E</h3>
+                    <ol>
+                        <li>CI is source of truth</li>
+                        <li>Validate startup and API contract repeatedly</li>
+                        <li>Always maintain executable fallback</li>
+                    </ol>
+
+                    <h3>Role F</h3>
+                    <ol>
+                        <li>Evidence first, narrative second</li>
+                        <li>One core point per slide</li>
+                        <li>Practice strict timing and transitions</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section id="appendix" class="section searchable">
+                <h2 class="title">Appendix - Commands, Definitions, and Reference</h2>
+                <div class="content">
+                    <h3>OpenSpec command map</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Command</th>
+                                <th>Purpose</th>
+                                <th>Owner</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>/opsx-explore</td>
+                                <td>Inspect current behavior, identify gaps</td>
+                                <td>Role A</td>
+                            </tr>
+                            <tr>
+                                <td>/opsx-propose</td>
+                                <td>Generate proposal/design/tasks</td>
+                                <td>Role A</td>
+                            </tr>
+                            <tr>
+                                <td>/opsx-apply</td>
+                                <td>Execute approved tasks</td>
+                                <td>Role B</td>
+                            </tr>
+                            <tr>
+                                <td>/opsx-continue</td>
+                                <td>Resume partial apply</td>
+                                <td>Role B</td>
+                            </tr>
+                            <tr>
+                                <td>/opsx-verify</td>
+                                <td>Verify implementation vs spec</td>
+                                <td>Role A / Role F final package check</td>
+                            </tr>
+                            <tr>
+                                <td>/opsx-archive</td>
+                                <td>Archive finalized change</td>
+                                <td>Role A</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Reusable command blocks</h3>
+                    <pre><button class="copy">Copy</button><code>python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+pytest -q
+uvicorn src.main:app --reload</code></pre>
+
+                    <h3>Definitions</h3>
+                    <ul>
+                        <li><strong>Timeout</strong>: Max wait before failure (example 5s).</li>
+                        <li><strong>Retry</strong>: Repeat transient failures with bounded attempts and backoff.</li>
+                        <li><strong>Fallback</strong>: Safe alternate output when primary path fails.</li>
+                        <li><strong>Idempotency</strong>: Same request repeated does not duplicate side effects.</li>
+                        <li><strong>Residual risk</strong>: Risk remaining after mitigations are applied.</li>
+                    </ul>
+
+                    <h3>Expected project structure by Day 5</h3>
+                    <pre><button class="copy">Copy</button><code>project-root/
+  src/
+    agent_core.py
+    main.py
+    deps.py
+    models/
+      decision.py
+      tooling.py
+    guardrails/
+      pipeline.py
+  tests/
+    test_decision_model.py
+    test_guardrails.py
+    test_tools.py
+    test_health.py
+    test_resilience.py
+  docs/
+    demo-script.md
+    demo-startup.md
+    rubric-evidence-map.md
+    rapid-peer-review.md
+    go-no-go-checklist.md
+    ai-practice-log.md
+  openspec/
+    config.yaml
+    specs/
+    changes/
+      &lt;change-id&gt;/
+        proposal.md
+        design.md
+        tasks.md</code></pre>
+
+                    <h3>Full Verbatim Master Playbook (Source of Record)</h3>
+                    <p>
+                        This is the complete source text from MASTER-PLAYBOOK.md embedded for full-fidelity reference.
+                    </p>
+                    <pre id="master-verbatim"><code># Capstone 5-Day Master Playbook &#226;€“ Complete Sequential Guide
+
+**For Solo Practitioners &amp; Teams: Everything You Need, All In One Place**
+
+This master playbook consolidates all content from the Capstone Playbook and all six role runbooks (roleA.md through roleF.md) into a single, day-by-day, task-by-task reference. Follow this document sequentially. No jumping between files required.
+
+&gt; **Role tags in parentheses** &#226;€“ e.g., *(Role A)* &#226;€“ indicate which role originally owned the step. If working solo, you perform all steps yourself.
+
+---
+
+## Table of Contents
+
+1. [Mission &amp; Definition of Done](#1-mission--definition-of-done)
+2. [Expert Role Framing](#2-expert-role-framing)
+3. [Pre-Project Setup &#226;€“ Do This Before Day 1](#3-pre-project-setup--do-this-before-day-1)
+4. [Daily Startup Ritual &amp; Preflight Standard](#4-daily-startup-ritual--preflight-standard)
+5. [Human Lane vs Agent Lane](#5-human-lane-vs-agent-lane)
+6. [Day 1 &#226;€“ Spec Foundation &amp; Constraints Lock](#6-day-1--spec-foundation--constraints-lock)
+7. [Day 2 &#226;€“ Implementation &amp; Resilience Start](#7-day-2--implementation--resilience-start)
+8. [Day 3 &#226;€“ Feature Hardening &amp; Quality Testing](#8-day-3--feature-hardening--quality-testing)
+9. [Day 4 &#226;€“ Evidence, Story Design &amp; Release Prep](#9-day-4--evidence-story-design--release-prep)
+10. [Day 5 &#226;€“ Final Demo, Rehearsal &amp; Release](#10-day-5--final-demo-rehearsal--release)
+11. [Role Completion Checklists](#11-role-completion-checklists)
+12. [Success Tips by Role](#12-success-tips-by-role)
+13. [Appendix &#226;€“ Commands, Definitions &amp; Quick Reference](#13-appendix--commands-definitions--quick-reference)
+
+---
+
+# 1. Mission &amp; Definition of Done
+
+## Team Kickoff Note *(Capstone Playbook)*
+
+Okay team, this playbook is your daily navigation guide. The goal is to help you move fast without missing critical quality gates. Treat each day like a mini-sprint: complete the objective, validate outcomes, and hand off clean evidence to the next role.
+
+If you&#39;re working solo, you&#39;re playing all six roles. Pace yourself and complete each role&#39;s tasks fully before moving to the next phase.
+
+**Daily startup ritual:** At the start of each work session, paste the full context from `daily-copilot-context.md` into your Copilot Chat window. This refreshes Copilot&#39;s understanding of the project scope, rubric categories, deliverables, and critical rules. Takes 30 seconds to paste, saves hours of misdirection.
+
+## Mission
+
+**Deliver one complete, evidence-backed capstone implementation that satisfies all rubric categories.**
+
+## Definition of Done
+
+- [ ] End-to-end scenario works with structured output
+- [ ] OpenSpec lifecycle is complete and archived
+- [ ] Test suite passes locally and in CI
+- [ ] RAPID and go/no-go artifacts are complete with evidence links
+- [ ] Demo plus fallback path are rehearsed and approved
+
+---
+
+# 2. Expert Role Framing
+
+*(Capstone Playbook)*
+
+| Role | Title | Primary Responsibility | Primary Rubric Category |
+|------|-------|------------------------|------------------------|
+| **A** | Solutions Architect | Specification and contract governance | Category 2: Spec-Driven Design Quality |
+| **B** | AI Agent Implementation Engineer | Feature delivery and contract adherence | Category 1: Agent Functionality |
+| **C** | System Resilience &amp; Fault Tolerance Engineer | Retries, fallback, idempotency | Category 4: RAPID Controls |
+| **D** | Quality Assurance &amp; Test Automation Engineer | Proof and risk evidence | Category 3: Engineering Quality |
+| **E** | Platform and Site Reliability Engineer | Runtime, API, CI truthfulness | Category 3: Engineering Quality |
+| **F** | Technical Product Storytelling Lead | Demo narrative, timing, contingency | Category 6: Demo &amp; Communication |
+
+**Decision rule:** No artifact is final until approved by the human gate owner.
+
+---
+
+# 3. Pre-Project Setup &#226;€“ Do This Before Day 1
+
+*(Capstone Playbook + Role B)*
+
+Use the dedicated setup guide: `copilot-configuration-setup.md`
+
+What this gives you:
+1. Templates and examples for `.github/copilot-instructions.md`
+2. Path-scoped rules for `.github/instructions/*.instructions.md`
+3. OpenSpec context setup for `openspec/config.yaml`
+4. Agent guardrails in `AGENTS.md`
+5. Custom SKILL.md patterns for developer/reviewer workflows
+6. A one-time pre-Day-1 verification checklist
+
+**Time investment:** 1&#226;€“2 hours one time, then reuse across all teams.
+
+## Pre-Day-1 Verification Checklist
+
+- [ ] All team members have access to the repo (can push/pull without errors)
+- [ ] Python 3.10+ is installed (`python --version` in terminal)
+- [ ] OpenSpec is installed (`openspec --version` returns 1.2.0 or later)
+- [ ] Dependencies are synced with UV (`uv sync` completes without errors)
+- [ ] Runtime credentials are configured with a real OpenAI key (`OPENAI_API_KEY` is set)
+- [ ] Model setting is configured (`AI_MODEL=openai:gpt-5.4-mini`, unless project has an approved alternative)
+- [ ] GitHub Copilot is enabled in VS Code and set to **Agent Mode** (not Inline Completions)
+- [ ] Role A has read the Capstone Rubric (FDE_Capstone_Rubric_v5.md) and knows the 6 categories
+- [ ] All roles have read Sections 1&#226;€“4 of this playbook
+
+**If any checkbox fails? Stop. Ask the team lead or Role E to fix it before you continue.**
+
+## Setup Commands (run from project root)
+
+```powershell
+uv sync
+```
+
+## Credential Configuration (set in your runtime environment)
+
+```text
+OPENAI_API_KEY=&lt;your_real_key&gt;
+AI_MODEL=openai:gpt-5.4-mini
+```
+
+## Validation Checkpoint
+
+1. `uv sync` finishes with no package resolution/install errors
+2. `OPENAI_API_KEY` is available to the running app process
+3. `AI_MODEL` is set to `openai:gpt-5.4-mini` unless an approved project-specific default is documented
+
+---
+
+# 4. Daily Startup Ritual &amp; Preflight Standard
+
+*(Capstone Playbook + Role A + Role E)*
+
+**What is preflight?** A 2-minute health check every morning to confirm the team is on the right branch, the right folder exists, and CI infrastructure is ready. Think of it like checking your car&#39;s oil before a road trip.
+
+## Run Once at the Start of Each Day
+
+```powershell
+$changeId = Get-ChildItem openspec/changes -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty Name
+Write-Host &quot;Active change id: $changeId&quot;
+Get-Location
+git branch --show-current
+Test-Path .github/workflows/ci.yml
+```
+
+## Expected Outcomes
+
+1. **$changeId** should be a folder name like `release-readiness-agent-001` (not empty)
+2. **Get-Location** should show you&#39;re in the project root (folder with src/, tests/, openspec/)
+3. **git branch** should show `main` or your team&#39;s designated branch
+4. **Test-Path** should return `True` (CI workflow exists)
+
+## If Preflight Fails
+
+- **$changeId is empty?** Run `/opsx-explore` or `/opsx-propose` first. Ask Role A to confirm the change-id before continuing.
+- **You&#39;re in the wrong folder?** Navigate to the project root and rerun preflight.
+- **Wrong branch?** Run `git checkout main` (or your team branch) and rerun preflight.
+- **CI workflow doesn&#39;t exist?** Ask Role E to verify GitHub Actions setup is complete.
+
+**Who checks preflight?** Role A or Role E, ~1 minute. If preflight fails, entire team waits for fix &#226;€“ don&#39;t proceed without green lights on all four checks.
+
+---
+
+# 5. Human Lane vs Agent Lane
+
+*(Capstone Playbook)*
+
+## Human Lane &#226;€“ Must Approve
+
+1. Scope and non-goal lock
+2. Proposal approval before apply
+3. Verify and archive approval
+4. Go/no-go final decision
+5. Final demo sign-off
+
+## Agent and Tool Lane &#226;€“ Parallelized Execution
+
+1. Draft specs, code scaffolds, tests, and evidence docs
+2. Execute command loops and validation checks
+3. Produce evidence mapping and risk summaries for human review
+
+---
+
+# 6. Day 1 &#226;€“ Spec Foundation &amp; Constraints Lock
+
+**Time budget:** 3&#226;€“5 hours total team time  
+**Who leads:** Role A (80% of the day), all other roles review for feasibility  
+
+**Goal:** Lock down a written agreement (spec) that says &quot;here&#39;s what we&#39;re building, here are the constraints, and here&#39;s the step-by-step plan to build it.&quot; This is your team&#39;s north star for the next 5 days. Everything implementation does must follow this spec. Everything testing does must prove this spec is correct.
+
+**Definition of success:** By end of Day 1, you have one written, approved plan that:
+- Clearly states the problem you&#39;re solving
+- Lists what you&#39;re building (in-scope) and what you&#39;re NOT building (out-of-scope)
+- Breaks the work into 10&#226;€“20 specific, measurable tasks
+- Maps each task to a file and a success condition
+
+---
+
+## Run Daily Preflight First
+
+```powershell
+$changeId = Get-ChildItem openspec/changes -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty Name
+Write-Host &quot;Active change id: $changeId&quot;
+Get-Location
+git branch --show-current
+Test-Path .github/workflows/ci.yml
+```
+
+All four must pass. If not, see Section 4 troubleshooting.
+
+---
+
+## Phase 0 &#226;€“ Controls and Context Lock *(Role A, Day 1, Hours 0&#226;€“1.5)*
+
+**Coach note *(Role A)*:** This phase is your foundation. From planning calculations, this should take about 45 minutes total. If you rush here, every downstream role will inherit confusion.
+
+---
+
+### Task 0.1 &#226;€“ Initialize OpenSpec Infrastructure
+
+**Owner:** Role A | **ETA:** 10 minutes
+
+**What you&#39;re doing:** Setting up the OpenSpec framework that will manage your specification lifecycle. One-time initialization.
+
+**Commands to run:**
+
+```powershell
+openspec --version
+openspec init
+openspec config profile expanded
+```
+
+**Expected result files:**
+1. `openspec/config.yaml`
+2. `openspec/specs/` (directory)
+3. `openspec/changes/` (directory)
+
+**Validation:**
+
+```powershell
+Get-ChildItem openspec
+```
+
+**Pass if:** All three items exist (config.yaml, specs/, changes/)  
+**Fail if:** Any directory is missing or config.yaml is empty  
+**If result is wrong:** Rerun `openspec init` from repository root and reload VS Code.
+
+---
+
+### Task 0.2 &#226;€“ Review Constraints and Baseline Models
+
+**Owner:** Role A | **ETA:** 20 minutes
+
+**What you&#39;re doing:** Understanding the guardrails and data contracts that govern your project. These are the rules all downstream work must follow.
+
+**Files to review (in order):**
+1. `.github/copilot-instructions.md` &#226;€“ Rule book for Copilot behavior
+2. `.github/instructions/api.instructions.md` &#226;€“ API-specific constraints
+3. `.github/instructions/testing.instructions.md` &#226;€“ Testing constraints
+4. `AGENTS.md` &#226;€“ Agent guardrails and behavior policies
+5. `src/models/decision.py` &#226;€“ Data contract for decision objects
+6. `src/models/tooling.py` &#226;€“ Data contract for tool response objects
+
+**For each file, ask yourself:**
+- What constraints does this set on implementation?
+- What constraints does this set on testing or API behavior?
+- Are there any conflicts between files?
+
+**Write down 2&#226;€“3 bullet points per file.**
+
+**Success:** You can name at least 3 rules enforced by constraints.
+
+---
+
+### Task 0.3 &#226;€“ Define Scenario Statement and Lock Baseline Contracts
+
+**Owner:** Role A | **ETA:** 25 minutes
+
+**What you&#39;re doing:** Creating a clear, concise problem statement and confirming data contracts are aligned with the scenario.
+
+&gt; **Important:** Open a FRESH Copilot Chat window (not the same one as any prior session &#226;€“ fresh context is crucial).
+
+**Copilot prompt for this phase *(Role A)*:**
+
+```
+You are an expert Solutions Architect specializing in specification-driven design and AI system contracts.
+Your task is to review and lock the control baseline that governs all downstream implementation.
+
+CONSTRAINT FILES:
+[Paste content of .github/copilot-instructions.md]
+[Paste content of .github/instructions/api.instructions.md]
+[Paste content of .github/instructions/testing.instructions.md]
+[Paste content of AGENTS.md]
+
+BASELINE MODELS:
+[Paste content of src/models/decision.py]
+[Paste content of src/models/tooling.py]
+
+TEAM SCOPE:
+[Describe team size, availability, and demo time constraints]
+
+Your task:
+1. Identify what control constraints are already in place
+2. Note any conflicts between constraints and baseline models
+3. Define what the scenario statement should cover
+4. List constraints requiring specification design decisions
+
+Generate:
+- Controls summary (2-3 sentences)
+- Scenario statement for docs/demo-script.md (1-2 sentences: problem + expected outcome)
+- List of &quot;specification decisions needed&quot; (3-5 items)
+
+Format: clear, specific, tied to actual files.
+```
+
+**Expected result files:**
+1. `docs/demo-script.md` (create/update with scenario statement)
+2. `docs/ai-practice-log.md` (log this phase completion)
+
+**Validation:** Confirm scenario text has explicit in-scope and out-of-scope language.
+
+**Success looks like:**
+- One clear written scenario statement (1&#226;€“2 sentences)
+- List of constraints that apply to the agent
+- All roles agree on the scenario
+
+**If result is wrong:** Rewrite scenario to remove implementation details, keep business outcome first.
+
+---
+
+### Phase 0 Gate Check *(Role A)*
+
+**Gate owner:** Human gate owner (instructor/team lead)  
+**Gate decision:** Approve or request revision of scope and scenario
+
+&gt; **Do NOT proceed to Phase 1 until scope and scenario are approved.**
+
+---
+
+## Phase 1 &#226;€“ Spec Proposal Ownership *(Role A, Day 1, Hours 1.5&#226;€“5)*
+
+**Coach note *(Role A)*:** This is your highest leverage phase and usually takes 60&#226;€“80 minutes. Your goal is to produce a proposal package that is specific enough for ENG and QA to execute without guessing.
+
+### Important Terminology
+
+- **Spec:** A written agreement about what you&#39;re building and how. Not code. Not comments. A document.
+- **Proposal:** The &quot;why&quot; and &quot;what&quot; &#226;€“ the problem statement and scope boundaries.
+- **Design:** The &quot;how&quot; &#226;€“ the technical approach, data flows, and critical decisions.
+- **Tasks:** Specific, measurable work items. &quot;Create `src/models/decision.py` with Decision class&quot; is a task. &quot;Model the decision space&quot; is not.
+
+---
+
+### Task 1.1 &#226;€“ Explore Current Behavior and Gap List
+
+**Owner:** Role A | **ETA:** 20 minutes
+
+**What you&#39;re doing:** Using OpenSpec to analyze the current repo state and identify gaps.
+
+**In Copilot Chat (new window, fresh context):**
+
+```text
+/opsx-explore
+```
+
+**Pass if:** OpenSpec reports current repo structure and lists at least 5 observed gaps or missing components.  
+**Fail if:** Output is generic or doesn&#39;t reference actual files.  
+**If result is wrong:** Rerun with prompt &quot;list only observed gaps tied to current files&quot;.
+
+---
+
+### Task 1.2 &#226;€“ Generate Proposal, Design, and Tasks
+
+**Owner:** Role A | **ETA:** 40 minutes
+
+**What you&#39;re doing:** Generating three critical documents that form your specification.
+
+**In Copilot Chat:**
+
+```text
+/opsx-propose
+```
+
+**Expected result files:**
+1. `openspec/changes/&lt;change-id&gt;/proposal.md`
+2. `openspec/changes/&lt;change-id&gt;/design.md`
+3. `openspec/changes/&lt;change-id&gt;/tasks.md`
+
+**Validation:**
+
+```powershell
+$changeId = Get-ChildItem openspec/changes -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty Name
+Get-Content &quot;openspec/changes/$changeId/proposal.md&quot; | Select-Object -First 20
+Get-Content &quot;openspec/changes/$changeId/design.md&quot; | Select-Object -First 20
+Get-Content &quot;openspec/changes/$changeId/tasks.md&quot; | Select-Object -First 30
+```
+
+**Pass if:** All three files exist, internally consistent, reference specific file paths and acceptance criteria  
+**Fail if:** Files are missing, ambiguous, or contradict baseline models  
+**If result is wrong:** Regenerate only missing or ambiguous files while keeping scope fixed.
+
+---
+
+### Task 1.3 &#226;€“ Add Measurable Acceptance Criteria to Each Task
+
+**Owner:** Role A | **ETA:** 20 minutes
+
+**What you&#39;re doing:** Ensuring every task in tasks.md has a clear &quot;done when&quot; condition.
+
+Open: `openspec/changes/&lt;change-id&gt;/tasks.md`
+
+**For each task, verify the &quot;done when&quot; field contains a measurable condition such as:**
+- Test passes: `pytest -k test_name`
+- File exists and contains: `grep &quot;pattern&quot; src/file.py`
+- Endpoint returns: Status 200 with schema X
+- No linting errors: `pylint src/module.py`
+
+**Success:** Every task has a specific, measurable success condition.
+
+---
+
+### Phase 1 Gate Check *(Role A)*
+
+**Gate owner:** Human gate owner  
+**Gate decision:** Approve proposal before /opsx-apply
+
+&gt; **Do NOT proceed to Day 2 until proposal is approved.**
+
+---
+
+## Day 1 Summary Checkpoint
+
+Before moving to Day 2, verify:
+
+- [ ] Daily preflight passed
+- [ ] OpenSpec initialized (config.yaml, specs/, changes/ exist)
+- [ ] Baseline constraints reviewed and documented
+- [ ] Phase 0 gate: Human gate owner approved scope and scenario
+- [ ] proposal.md, design.md, tasks.md generated
+- [ ] All tasks have measurable acceptance criteria
+- [ ] Phase 1 gate: Human gate owner approved proposal
+
+---
+
+# 7. Day 2 &#226;€“ Implementation &amp; Resilience Start
+
+**Time budget:** 5&#226;€“7 hours  
+**Goals:** Set up clean environment, begin implementing specs, define failure policy, validate CI baseline
+
+---
+
+## Run Daily Preflight First
+
+```powershell
+$changeId = Get-ChildItem openspec/changes -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty Name
+Write-Host &quot;Active change id: $changeId&quot;
+Get-Location
+git branch --show-current
+Test-Path .github/workflows/ci.yml
+```
+
+---
+
+## Phase 0 (Role B) &#226;€“ Environment Readiness *(Role B, Day 1&#226;€“2)*
+
+**Coach note *(Role B)*:** This setup phase should take around 20&#226;€“30 minutes. A clean environment here saves hours of debugging later.
+
+### Task B0.1 &#226;€“ Prepare Local Environment and Dependencies
+
+**Owner:** Role B | **ETA:** 20 minutes
+
+**What you&#39;re doing:** Creating a clean, reproducible Python virtual environment.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+**Expected result files:**
+1. `.venv/` (activated)
+2. Installed packages from requirements.txt
+
+**Validation:**
+
+```powershell
+pytest -q
+```
+
+**Pass if:** Test collection runs without import or dependency errors  
+**Fail if:** Module-not-found, interpreter mismatch, or environment activation errors  
+**If result is wrong:** Resolve dependency errors first, then rerun pytest.
+
+**Copilot prompt for this phase *(Role B)*:**
+
+```
+You are an expert AI Agent Implementation Engineer responsible for making this repository runnable,
+repeatable, and ready for implementation work.
+
+PROJECT BASELINE:
+[Paste requirements.txt and any setup notes from README or docs]
+
+CURRENT ENVIRONMENT STATUS:
+[Paste output from venv creation, pip install, and initial pytest -q run]
+
+Your task:
+1. Verify environment setup is complete and reproducible for another engineer
+2. Identify missing packages, version conflicts, or import-path issues
+3. Produce a concise dependency troubleshooting checklist for common failures
+4. Confirm baseline run commands and expected outputs
+
+Generate:
+- Environment readiness summary (pass/fail with reasons)
+- Setup checklist with exact commands
+- Troubleshooting section for the top 3 likely setup failures
+
+Format: action-oriented, command-specific, and tied to this repository.
+```
+
+---
+
+## Phase 1 (Role B) &#226;€“ Build Implementation from Approved Proposal *(Role B, Day 2)*
+
+**Coach note *(Role B)*:** This is your core delivery window, usually 60&#226;€“90 minutes. Implement in small increments and test each milestone.
+
+### Task B1.1 &#226;€“ Execute Approved Spec Tasks into Source Files
+
+**Owner:** Role B | **ETA:** 45 minutes
+
+**What you&#39;re doing:** Implementing tasks from your approved specification in order.
+
+&gt; Follow tasks.md in order. Do not skip ahead or reorder.
+
+**Copilot prompt for this phase *(Role B)*:**
+
+```
+You are an expert AI Agent Implementation Engineer. Your task is to implement approved scope exactly
+as defined by specification artifacts.
+
+APPROVED TASKS:
+[Paste openspec/changes/&lt;change-id&gt;/tasks.md]
+
+APPROVED DESIGN CONSTRAINTS:
+[Paste relevant sections of openspec/changes/&lt;change-id&gt;/design.md]
+
+CURRENT CODEBASE SNAPSHOT:
+[Paste key sections of src/agent_core.py, src/main.py, src/models/decision.py, src/models/tooling.py]
+
+Your task:
+1. Implement tasks in order with minimal drift
+2. Preserve schemas and response contracts exactly
+3. Keep each change incremental and test after each logical unit
+4. Flag any task ambiguity or conflicts instead of guessing
+
+For each completed task, provide:
+- Changed file(s)
+- What was implemented
+- How it was validated (test command or file check)
+
+Format: implementation log style, deterministic and verifiable.
+```
+
+**In terminal:**
+
+```text
+/opsx-apply
+```
+
+**Expected result files:**
+1. `src/agent_core.py`
+2. `src/main.py`
+3. `src/models/decision.py`
+4. `src/models/tooling.py`
+5. `src/deps.py`
+
+**Validation:**
+
+```powershell
+pytest -q
+uvicorn src.main:app --reload
+```
+
+**Pass if:** Tasks committed, tests compile, no contract violations  
+**Fail if:** Schema deltas violate design.md, tests fail to collect  
+**If result is wrong:** Stop and compare code deltas to `openspec/changes/&lt;change-id&gt;/tasks.md`.
+
+---
+
+### Task B1.2 &#226;€“ Resume Interrupted Implementation (if needed)
+
+**Owner:** Role B | **ETA:** 15 minutes | *Only use when /opsx-apply ended early*
+
+**In Copilot Chat:**
+
+```text
+/opsx-continue
+```
+
+**Validation:** Confirm only pending tasks were touched.  
+**If result is wrong:** Split unresolved tasks into smaller steps and rerun.
+
+---
+
+## Phase 0 (Role C) &#226;€“ Write Failure Policy *(Role C, Day 1&#226;€“2, concurrent with Role B)*
+
+**Coach note *(Role C)*:** This should take about 30&#226;€“45 minutes. If failure behavior is not defined first, everyone implements different assumptions.
+
+### Task C0.1 &#226;€“ Define Failure Policy Before Writing Resilience Code
+
+**Owner:** Role C | **ETA:** 30&#226;€“45 minutes
+
+**What you&#39;re doing:** Writing down exactly how the system should behave when things fail &#226;€“ before any resilience code is written.
+
+**Step-by-step:**
+
+1. Open `openspec/changes/&lt;change-id&gt;/proposal.md`
+2. Open `openspec/changes/&lt;change-id&gt;/design.md`
+3. List major failure scenarios:
+   - Tool call error
+   - Timeout (LLM or external call)
+   - Invalid response format
+   - Dependency unavailable
+4. For each scenario, decide:
+   - Timeout limit (example: 5 seconds)
+   - Retry rule (example: up to 3 tries, 1s then 2s delay)
+   - Fallback behavior (example: return safe cached response)
+   - Logging requirement (example: log attempt number and failure reason)
+5. Add this policy to `docs/rapid-peer-review.md` under a &quot;Role C: Failure Policy&quot; section
+
+**Copilot prompt for this phase *(Role C)*:**
+
+```text
+You are helping Role C define failure policy.
+Use proposal.md and design.md.
+For each major failure scenario, produce:
+1) timeout value
+2) retry rule
+3) fallback behavior
+4) log message format
+Keep language simple and operational.
+```
+
+**Done checklist:**
+- [ ] At least 4 failure scenarios documented
+- [ ] Each scenario has timeout, retry, fallback, and logging guidance
+- [ ] Role A reviewed and agreed
+
+**If stuck:** Say in team chat: &quot;Role C blocked: failure policy unclear for &lt;scenario&gt;. Need Role A decision before implementation.&quot;
+
+---
+
+## Phase 0 (Role E) &#226;€“ Runtime and CI Baseline *(Role E, Day 1&#226;€“2, concurrent)*
+
+**Coach note *(Role E)*:** This baseline phase should take around 30&#226;€“45 minutes. Stable startup and truthful CI are prerequisites for every other role&#39;s confidence.
+
+### Task E0.1 &#226;€“ Validate Environment, Startup Path, and CI Baseline Behavior
+
+**Owner:** Role E | **ETA:** 30 minutes
+
+**What you&#39;re doing:** Establishing that the app starts cleanly and CI exists and is well-formed.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+pytest -q
+uvicorn src.main:app --reload
+```
+
+**Expected result files:**
+1. `src/main.py` (validated startup path)
+2. `.github/workflows/ci.yml` (present and parseable)
+3. `docs/go-no-go-checklist.md` (baseline note)
+
+**Pass if:** uvicorn prints &quot;Uvicorn running on&quot;, pytest -q shows 0 import errors, and `.github/workflows/ci.yml` contains &quot;pytest&quot;  
+**Fail if:** App crashes, pytest has import errors, or CI workflow is missing pytest  
+**If result is wrong:** Fix startup or workflow syntax before moving to endpoint checks.
+
+**Copilot prompt for this phase *(Role E)*:**
+
+```
+You are an expert Platform Engineer and Site Reliability Engineer establishing a reproducible runtime
+and CI baseline that the team can trust.
+
+SETUP INPUTS:
+[Paste requirements.txt, startup commands, and current workflow file]
+
+BASELINE OUTPUTS:
+[Paste output of venv setup, pip install, pytest -q, and app startup logs]
+
+Your task:
+1. Verify local runtime boot sequence is deterministic
+2. Confirm /health and /docs behavior is stable
+3. Validate CI workflow structure and test execution readiness
+4. Identify setup risks likely to break demo or release
+
+Generate:
+- Runtime baseline checklist
+- CI baseline validation notes
+- Top startup/CI risks with immediate mitigations
+
+Format: operations-focused and executable by any teammate.
+```
+
+---
+
+## Day 2 Summary Checkpoint
+
+Before moving to Day 3, verify:
+
+- [ ] Daily preflight passed
+- [ ] Role B: venv ready, dependencies installed
+- [ ] Role B: /opsx-apply executed, source files created, tests passing locally
+- [ ] Role C: Failure policy written for at least 4 scenarios
+- [ ] Role E: App starts cleanly, CI workflow exists
+- [ ] Preflight re-verified: all four checks green
+
+---
+
+# 8. Day 3 &#226;€“ Feature Hardening &amp; Quality Testing
+
+**Time budget:** 4&#226;€“6 hours  
+**Goals:** Harden implementation with guardrails, add all resilience controls, write the test suite
+
+---
+
+## Run Daily Preflight First
+
+```powershell
+$changeId = Get-ChildItem openspec/changes -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty Name
+Write-Host &quot;Active change id: $changeId&quot;
+Get-Location
+git branch --show-current
+Test-Path .github/workflows/ci.yml
+```
+
+---
+
+## Phase 2 (Role B) &#226;€“ Feature Hardening *(Role B, Day 3)*
+
+**Coach note *(Role B)*:** Plan about 45&#226;€“60 minutes for hardening. Your goal is reliability and schema consistency under both normal and error paths.
+
+### Task B2.1 &#226;€“ Integrate Guardrails and Harden Error-Handling Paths
+
+**Owner:** Role B | **ETA:** 35 minutes
+
+**What you&#39;re doing:** Adding guardrail integration and error handling so the API always returns valid schema-compliant responses.
+
+```powershell
+pytest -q
+uvicorn src.main:app --reload
+```
+
+**Expected result files:**
+1. `src/guardrails/pipeline.py`
+2. `src/main.py` (updated)
+3. `src/agent_core.py` (updated)
+
+**Validation:** Check `/health` and `/docs` load, verify response shape from query endpoint.
+
+**Copilot prompt for this phase *(Role B)*:**
+
+```
+You are an expert AI Agent Implementation Engineer focused on runtime hardening and contract-safe behavior.
+
+APPROVED CONTRACTS:
+[Paste schema and guardrail requirements from design.md/tasks.md]
+
+CURRENT IMPLEMENTATION:
+[Paste key sections of src/agent_core.py, src/main.py, src/models/decision.py]
+
+GUARDRAIL LOCATION:
+src/guardrails/pipeline.py (or equivalent)
+
+Your task:
+1. Show how guardrails wrap each agent function
+2. Verify error paths return valid schema
+3. Ensure no silent failures or partial responses
+4. Add logging at guardrail entry/exit points
+
+Output:
+- Code changes for hardening
+- Test for guardrail behavior (at least one per major guardrail)
+
+Keep output schema deterministic and testable.
+```
+
+**Pass if:** Guardrails integrated, error handling proves schema consistency  
+**If result is wrong:** Correct contract mismatch before adding new features.
+
+---
+
+## Phase 1 &amp; 2 (Role C) &#226;€“ Build Safe Execution Flow &amp; Add Resilience Controls *(Role C, Day 2&#226;€“3)*
+
+**Coach note *(Role C)*:** Plan 75&#226;€“105 minutes. Do NOT implement all controls at once. Use this order: 1) Timeout, 2) Retry, 3) Fallback, 4) Idempotency.
+
+### Execution Lane Callout *(Role C)*
+
+- **Use terminal for:** `/opsx-apply`, `pytest`, and file checks
+- **Use Copilot Chat for:** Code generation, orchestration design, and refactor proposals
+
+---
+
+### Task C1.1 &#226;€“ Build Safe Execution Flow
+
+**Owner:** Role C | **ETA:** 45&#226;€“60 minutes
+
+**What you&#39;re doing:** Making the orchestration flow clear and stable before advanced controls.
+
+**Commands to run:**
+
+```powershell
+/opsx-apply
+Get-Content openspec/changes/&lt;change-id&gt;/tasks.md
+pytest -q --collect-only
+```
+
+**Confirm these files exist:**
+- `src/agent_core.py`
+- `src/main.py`
+
+**In `src/agent_core.py`, ensure:**
+- Clear step order
+- Each step has defined input and output expectations
+- One step failing does not corrupt data passed to next step
+
+**Copilot prompt for this phase *(Role C)*:**
+
+```text
+You are acting as Role C (Reliability and Resilience Engineer).
+I need a safe orchestration skeleton in src/agent_core.py.
+
+Constraints:
+1. Keep step order explicit and readable.
+2. One step failure must not corrupt the next step input.
+3. Keep input/output contracts explicit between steps.
+4. Add minimal logging at step start/end/failure.
+5. Keep code simple and testable.
+
+Reference files:
+- openspec/changes/&lt;change-id&gt;/design.md
+- openspec/changes/&lt;change-id&gt;/tasks.md
+
+Output:
+1. Proposed class/method structure.
+2. Exact code changes for src/agent_core.py.
+3. Quick validation steps (pytest -q --collect-only and one happy-path test).
+```
+
+**If tests fail to collect, use this fix prompt *(Role C)*:**
+
+```text
+I ran pytest -q --collect-only and got errors.
+Help me fix only import/syntax/collection issues first.
+Do not implement resilience controls yet.
+After fixes, show a short summary of what changed.
+```
+
+**Done checklist:**
+- [ ] Flow order is obvious and documented
+- [ ] No hidden side effects between steps
+- [ ] Basic tests collect and run
+
+**If tests fail:** Fix import/syntax errors first. Do NOT add retry/fallback yet. Ask Role B for current control flow if unclear.
+
+---
+
+### Task C2.1 &#226;€“ Implement Timeout + Retry
+
+**Owner:** Role C | **ETA:** 25 minutes
+
+**Command baseline (run these in order):**
+
+```powershell
+# 1) Baseline tests before changes
+pytest -q
+
+# 2) Implement timeout + retry, then run focused tests
+pytest tests/test_resilience.py -v
+
+# 3) Run full suite after control passes
+pytest -q
+```
+
+**Copilot prompt for this phase *(Role C)*:**
+
+```text
+You are helping Role C implement timeout and retry safely.
+Implement only timeout + retry first.
+
+Requirements:
+1. Timeout on risky tool calls.
+2. Retry only transient errors, max 3 attempts.
+3. Backoff: 1s then 2s.
+4. Log attempt number and failure reason.
+5. Keep output schema unchanged.
+
+Return:
+- Exact code edits.
+- A minimal test list to verify timeout/retry.
+- What NOT to change yet (fallback/idempotency).
+```
+
+**Suggested retry schedule:**
+- Try 1: immediate
+- Try 2: after 1 second
+- Try 3: after 2 seconds
+
+**Pass if:** Timeout and retry tests pass, output schema unchanged.
+
+---
+
+### Task C2.2 &#226;€“ Implement Fallback
+
+**Owner:** Role C | **ETA:** 20 minutes
+
+**Copilot prompt for this phase *(Role C)*:**
+
+```text
+Now implement fallback only.
+If retries fail, return a safe schema-valid response.
+Include fallback reason in rationale.
+Do not change retry policy in this step.
+Give exact code edits and one focused fallback test.
+```
+
+**Pass if:** Fallback test passes, output schema matches success schema.
+
+---
+
+### Task C2.3 &#226;€“ Implement Idempotency
+
+**Owner:** Role C | **ETA:** 20 minutes
+
+**Copilot prompt for this phase *(Role C)*:**
+
+```text
+Now implement idempotency only.
+Identify side-effect paths and prevent duplicate side effects for repeated same request.
+Use a simple idempotency key approach.
+If any path cannot be safely idempotent, list it as residual risk text for docs/rapid-peer-review.md.
+Provide exact code edits and one idempotency test.
+```
+
+**Pass if:** Idempotency test passes, all four controls are in place.
+
+---
+
+### Task C2.4 &#226;€“ Full Resilience Validation
+
+**Owner:** Role C | **ETA:** 10 minutes
+
+**Copilot prompt for this phase *(Role C)*:**
+
+```text
+Create/extend tests/test_resilience.py with these tests:
+1) timeout -&gt; fallback returns schema-valid response
+2) transient failure -&gt; retries then success
+3) retry limit reached -&gt; fallback activated
+4) repeated same request -&gt; no duplicate side effect
+5) all failure paths preserve required response fields
+Keep tests readable and short.
+```
+
+**Commands to run (in this order):**
+
+```powershell
+# 4) Coverage check before ending day
+pytest --cov=src --cov-report=term-missing
+```
+
+**Pass if:** All resilience tests pass, coverage report generated.
+
+---
+
+## Phase 0 &amp; 1 (Role D) &#226;€“ Test Strategy and Unit Tests *(Role D, Day 1&#226;€“3)*
+
+**Coach note *(Role D)*:** This planning phase should take about 25&#226;€“35 minutes. A clear matrix now makes implementation and reporting much faster later.
+
+### Task D0.1 &#226;€“ Build Test Matrix for Happy, Failure, and Guardrail Paths
+
+**Owner:** Role D | **ETA:** 25 minutes
+
+**What you&#39;re doing:** Creating a complete test strategy mapped to acceptance criteria and rubric evidence.
+
+**In Copilot Chat:**
+
+```text
+/opsx-explore
+```
+
+**Expected result files:**
+1. `docs/rubric-evidence-map.md`
+2. `docs/ai-practice-log.md`
+
+**Copilot prompt for this phase *(Role D)*:**
+
+```
+You are an expert Quality Assurance and Test Automation Engineer. Your task is to build a complete,
+risk-driven test strategy that maps directly to acceptance criteria and rubric evidence.
+
+ACCEPTANCE CRITERIA:
+[Paste relevant sections from openspec/changes/&lt;change-id&gt;/tasks.md and proposal.md]
+
+SYSTEM CONTRACTS:
+[Paste schemas, guardrail expectations, and endpoint behavior from design.md]
+
+RUBRIC TARGETS:
+[Paste categories from docs/rubric-evidence-map.md if available]
+
+Your task:
+1. Build a test matrix for happy path, failure path, and guardrail path
+2. Map each test objective to acceptance criteria and rubric categories
+3. Identify highest-risk gaps and prioritize test order
+4. Define test naming so each critical test reads like a rubric evidence claim
+
+Generate:
+- QA test matrix table (objective, type, owner, priority, evidence target)
+- Top 5 risk areas and how tests will reduce each risk
+- First-pass execution plan for Phase 1
+- Test naming guidance that links major tests to evidence statements
+
+Format: practical QA planning artifact with explicit traceability.
+```
+
+**Pass if:** Matrix includes at least 3 positive and 3 negative/failure cases per key behavior.
+
+---
+
+### Task D1.1 &#226;€“ Author and Run Unit and Integration Tests
+
+**Owner:** Role D | **ETA:** 45 minutes
+
+**What you&#39;re doing:** Writing deterministic tests that validate both contract correctness and failure behavior.
+
+**Test categories:**
+1. **Schema tests:** Valid and invalid inputs, response shape, error format
+2. **Guardrail tests:** Fires on expected input, allows valid input
+3. **Tool tests:** Succeeds, returns expected shape, fails gracefully
+4. **Health tests:** `/health` returns 200, `/docs` loads without errors
+
+**Commands to run:**
+
+```powershell
+pytest -q
+pytest -q --tb=short
+```
+
+**Expected result files:**
+1. `tests/test_decision_model.py`
+2. `tests/test_guardrails.py`
+3. `tests/test_tools.py`
+4. `tests/test_health.py`
+
+**Copilot prompt for this phase *(Role D)*:**
+
+```
+You are an expert Quality Assurance and Test Automation Engineer. Your task is to author deterministic
+tests that validate both contract correctness and failure behavior.
+
+TEST TARGET FILES:
+[Paste src/models/decision.py, src/guardrails/pipeline.py, src/main.py, and tool integrations]
+
+ACCEPTANCE CRITERIA:
+[Paste relevant criteria from tasks.md]
+
+CURRENT TEST STATUS:
+[Paste output of pytest -q]
+
+Your task:
+1. Author unit and integration tests for schemas, guardrails, tools, and health endpoint behavior
+2. Cover both valid and invalid inputs with explicit expected outcomes
+3. Ensure tests are deterministic and avoid flaky dependency behavior
+4. Name tests so they double as evidence statements
+
+Generate:
+- Test code additions/updates
+- Short rationale for each new test group
+- Execution summary with pass/fail outcomes
+
+Format: test-first evidence style, with clear assertions and minimal ambiguity.
+```
+
+**Pass if:** All test categories have passing tests, &gt;80% coverage on happy path and guardrail paths.  
+**If result is wrong:** Isolate one failing test at a time and coordinate fix with Role B.
+
+---
+
+## Day 3 Summary Checkpoint
+
+Before moving to Day 4, verify:
+
+- [ ] Daily preflight passed
+- [ ] Role B Phase 2: Guardrails integrated, error handling hardened
+- [ ] Role C Phase 1: Safe orchestration flow implemented, tests collect
+- [ ] Role C Phase 2: Timeout, retry, fallback, idempotency all implemented and tested
+- [ ] Role D Phase 0: Test matrix created
+- [ ] Role D Phase 1: Unit and integration tests written and passing
+- [ ] `pytest -q` shows passing suite with no import errors
+
+---
+
+# 9. Day 4 &#226;€“ Evidence, Story Design &amp; Release Prep
+
+**Time budget:** 5&#226;€“7 hours  
+**Goals:** Package quality evidence, design demo narrative, validate CI truthfulness, and prepare release recommendation
+
+---
+
+## Run Daily Preflight First
+
+```powershell
+$changeId = Get-ChildItem openspec/changes -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty Name
+Write-Host &quot;Active change id: $changeId&quot;
+Get-Location
+git branch --show-current
+Test-Path .github/workflows/ci.yml
+```
+
+---
+
+## Phase 2 (Role A) &#226;€“ Contract Enforcement During Build *(Role A, Days 2&#226;€“3)*
+
+**Coach note *(Role A)*:** Here you protect the architecture from drift. Plan for 45&#226;€“60 minutes across apply and continue checks. If implementation diverges from design, pause the pipeline and correct it early.
+
+### Task A2.1 &#226;€“ Confirm Apply Output Matches Approved Contracts
+
+**Owner:** Role A | **ETA:** 30 minutes
+
+**What you&#39;re doing:** Reviewing all implementation deltas to ensure they match approved schemas, tools, and guardrails.
+
+**Review checklist:**
+1. Schema changes match design.md contracts
+2. Guardrail implementations follow guardrails/pipeline.py structure
+3. Tool integrations have input/output contracts defined
+4. Test file names match naming convention in design.md
+
+**Pass if:** No contract violations found, implementation aligns with design intent  
+**Fail if:** Deltas contradict design or introduce unapproved schema changes  
+**If result is wrong:** Block progression, log mismatch in `docs/rapid-peer-review.md`, send correction request to Role B.
+
+**Gate check:** Contracts match implementation and tests.
+
+---
+
+## Phase 3 (Role A) &#226;€“ Verification and Release Decision Support *(Role A, Days 4&#226;€“5)*
+
+**Coach note *(Role A)*:** This is your evidence quality gate and usually takes 35&#226;€“45 minutes. Focus on proof: each requirement should map to code and test evidence, not assumptions.
+
+### Task A3.1 &#226;€“ Verify Spec-to-Code Alignment
+
+**Owner:** Role A | **ETA:** 20 minutes
+
+**In Copilot Chat:**
+
+```text
+/opsx-verify
+```
+
+**Expected result files:**
+1. `openspec/changes/&lt;change-id&gt;/verification.md`
+2. `docs/rubric-evidence-map.md` (updated)
+3. `docs/ai-practice-log.md` (updated)
+
+**Pass if:** All tasks mapped to test evidence with no gaps  
+**Fail if:** Tasks lack test coverage or evidence links are broken  
+**If result is wrong:** Return to `/opsx-continue` for unresolved tasks, then rerun verify.
+
+---
+
+### Task A3.2 &#226;€“ Archive Finalized Change
+
+**Owner:** Role A | **ETA:** 15 minutes
+
+**In Copilot Chat:**
+
+```text
+/opsx-archive
+```
+
+**Expected result:**
+1. `openspec/specs/` receives finalized proposal, design, tasks
+2. `openspec/changes/&lt;change-id&gt;/` is moved to archive folder
+3. `docs/ai-practice-log.md` records archive timestamp and evidence links
+
+**Pass if:** Archive completes without errors, `openspec/specs/` updated.
+
+**Gate check:** Human gate owner approves verify and archive completion.
+
+---
+
+## Phase 1 (Role E) &#226;€“ Endpoint and Operational Hardening *(Role E, Days 2&#226;€“3)*
+
+**Coach note *(Role E)*:** Expect 35&#226;€“50 minutes for endpoint and safeguard verification. Treat contracts as non-negotiable.
+
+### Task E1.1 &#226;€“ Validate Endpoint Contract Behavior and Operational Safeguards
+
+**Owner:** Role E | **ETA:** 35 minutes
+
+**Endpoint checklist:**
+1. `GET /health` returns 200 with status &quot;ok&quot;
+2. `GET /docs` loads OpenAPI schema without errors
+3. `POST /inference` (or main endpoint) returns expected schema on happy path
+4. `POST /inference` returns 400 or 422 on invalid input
+5. Error responses follow consistent format (error type, message, status code)
+
+**Commands to run:**
+
+```powershell
+pytest -q
+uvicorn src.main:app --reload
+```
+
+**In a separate terminal:**
+
+```powershell
+curl -X GET http://localhost:8000/health
+curl -X GET http://localhost:8000/docs
+curl -X POST http://localhost:8000/inference -H &quot;Content-Type: application/json&quot; -d &#39;{&quot;valid&quot;:&quot;payload&quot;}&#39;
+curl -X POST http://localhost:8000/inference -H &quot;Content-Type: application/json&quot; -d &#39;{&quot;invalid&quot;:&quot;payload&quot;}&#39;
+```
+
+**Copilot prompt for this phase *(Role E)*:**
+
+```
+You are an expert Platform Engineer validating API endpoint behavior against approved contracts
+and operational safeguards.
+
+API CONTRACTS:
+[Paste expected status codes, response envelope schema, and guardrail rules]
+
+CURRENT API IMPLEMENTATION:
+[Paste relevant sections of src/main.py and guardrail integration points]
+
+OBSERVED BEHAVIOR:
+[Paste current test output and sample endpoint responses]
+
+Your task:
+1. Compare actual endpoint behavior to contract requirements
+2. Identify mismatches in status codes, payload shape, and error handling
+3. Propose and apply minimal-risk fixes
+4. Provide proof that corrected behavior now matches contract
+
+Generate:
+- Endpoint validation report
+- Fix list (issue, file, correction, evidence)
+- Remaining operational concerns for release review
+
+Format: explicit contract checks with reproducible evidence.
+```
+
+**Pass if:** All endpoints respond with expected status codes and schema shape.
+
+---
+
+## Phase 2 (Role E) &#226;€“ CI Truthfulness and Release Readiness *(Role E, Day 4)*
+
+**Coach note *(Role E)*:** Reserve about 30&#226;€“45 minutes. Your job is to prove CI tells the truth under both passing and failing conditions.
+
+### Task E2.1 &#226;€“ Ensure CI Fails When Tests Fail and Passes When Tests Pass
+
+**Owner:** Role E | **ETA:** 30 minutes
+
+**CI Verification Plan:**
+1. Confirm `.github/workflows/ci.yml` contains test execution step (e.g., `pytest -q`)
+2. Run tests locally and confirm passing: `pytest -q`
+3. Push commit to main and verify CI runs and passes
+4. Intentionally break a test (change assertion to fail), commit, push
+5. Verify CI detects failure and marks build as failing
+6. Revert the test break, commit, push
+7. Verify CI passes again
+
+**CI Workflow template (if needed):**
+
+```yaml
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: &#39;3.10&#39;
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+```
+
+**Copilot prompt for this phase *(Role E)*:**
+
+```
+You are an expert Site Reliability Engineer proving CI truthfulness for release decisions.
+
+CURRENT CI WORKFLOW:
+[Paste .github/workflows/ci.yml]
+
+TEST BEHAVIOR EVIDENCE:
+[Paste outputs for both passing and intentionally failing test runs]
+
+Your task:
+1. Confirm CI runs tests on push/PR
+2. Verify CI stops on test failure
+3. Confirm CI status accurately reflects test results
+4. Document the truth test (break + revert cycle)
+
+Generate:
+- CI validation report
+- Evidence that CI correctly fails on test failure
+- Remaining CI/release risks
+
+Format: explicit validation steps with reproducible evidence.
+```
+
+**Pass if:** CI fails when tests fail, passes when tests pass (proven by break-and-revert).
+
+---
+
+## Phase 2 (Role D) &#226;€“ Evidence and Quality Reporting *(Role D, Day 4)*
+
+**Coach note *(Role D)*:** Plan 35&#226;€“50 minutes to package objective proof. Every risk and recommendation should map to real output, not interpretation.
+
+### Task D2.1 &#226;€“ Capture Quality Evidence and Draft Recommendation Package
+
+**Owner:** Role D | **ETA:** 35 minutes
+
+**What you&#39;re doing:** Documenting test results, risks, and your preliminary recommendation for release.
+
+**Update these files:**
+
+1. **`docs/rapid-peer-review.md`** &#226;€“ Add Role D findings:
+   - Test summary (total tests, pass rate, coverage %)
+   - Critical issues (bugs or gaps blocking release)
+   - Known risks (mitigated or unmitigated)
+   - Confidence level (High / Medium / Low)
+   - Preliminary recommendation (Go / No-Go / Go-With-Conditions)
+
+2. **`docs/go-no-go-checklist.md`** &#226;€“ Add Role D checklist:
+   - All critical tests passed
+   - All major failure scenarios covered
+   - No critical security or data issues
+
+3. **`docs/rubric-evidence-map.md`** &#226;€“ Update with test evidence links
+
+**Validation:**
+
+```powershell
+pytest -q
+uvicorn src.main:app --reload
+```
+
+**Copilot prompt for this phase *(Role D)*:**
+
+```
+You are an expert Quality Assurance and Test Automation Engineer preparing evidence for release governance.
+
+TEST EXECUTION OUTPUT:
+[Paste output from pytest -q and any coverage command]
+
+TEST ARTIFACTS:
+[Paste key test files and notable assertions]
+
+GOVERNANCE DOCS:
+[Paste current state of docs/rapid-peer-review.md]
+
+Your task:
+1. Summarize test execution results (pass rate, coverage, test count)
+2. Identify critical issues (bugs, design mismatches, risk gaps)
+3. Assess confidence level (High/Medium/Low) based on evidence
+4. Propose preliminary go/no-go recommendation
+
+Generate:
+- Test summary with metrics
+- Critical issue list with severity and owner
+- Risk assessment with mitigations
+- Confidence statement and preliminary recommendation
+
+Format: executive-level clarity with supporting evidence references.
+```
+
+**Pass if:** Evidence package complete, each risk has severity/evidence/owner, recommendation stated.
+
+---
+
+## Phase 0 (Role F) &#226;€“ Story Framing *(Role F, Day 4)*
+
+**Coach note *(Role F)*:** This setup phase should take around 20&#226;€“30 minutes. You are building the narrative skeleton that everything else hangs on.
+
+### Task F0.1 &#226;€“ Define Objective, Storyline, and Rubric Order for Presentation
+
+**Owner:** Role F | **ETA:** 20 minutes
+
+**What you&#39;re doing:** Building the narrative skeleton before creating slides.
+
+**In Copilot Chat:**
+
+```text
+/opsx-explore
+```
+
+**Expected result files:**
+1. `docs/demo-script.md`
+2. `docs/rubric-evidence-map.md`
+
+**Copilot prompt for this phase *(Role F)*:**
+
+```
+You are an expert Technical Product Storytelling Lead. Your task is to define a compelling 5-minute
+capstone narrative that is evidence-backed and rubric-aligned.
+
+INPUT EVIDENCE:
+[Paste key proof points from docs/rubric-evidence-map.md and docs/demo-script.md]
+
+AUDIENCE AND TIMEBOX:
+[Describe evaluators and strict 5-minute timing constraints]
+
+Your task:
+1. Build the story arc in this order: problem -&gt; approach -&gt; proof -&gt; outcome
+2. Map each major claim to concrete evidence source(s)
+3. Prioritize clarity for non-engineer evaluators while preserving technical credibility
+
+Generate:
+- Story outline with section timing
+- Claim-to-evidence mapping table
+- Top 3 narrative risks and mitigations
+
+Format: concise presentation blueprint with verifiable anchors.
+```
+
+**Pass if:** Outline includes named sections covering at least 4 of 6 rubric categories.  
+**Fail if:** Outline is missing major categories or lacks evidence anchors.
+
+---
+
+## Phase 4 (Role A) &#226;€“ Demo Design Support *(Role A, Day 5)*
+
+**Coach note *(Role A)*:** Final architecture storytelling should take around 25&#226;€“35 minutes. Keep it simple: decision made, tradeoff accepted, outcome proven.
+
+### Task A4.1 &#226;€“ Finalize Architecture Narrative and Evidence Links
+
+**Owner:** Role A | **ETA:** 25 minutes
+
+**Copilot prompt for this phase *(Role A)*:**
+
+```
+Role A, finalize your architecture story for the 5-minute demo.
+
+KEY DECISIONS MADE:
+[List 3-4 major design decisions and their tradeoffs]
+
+EVIDENCE SOURCES:
+[Cite proposal.md, design.md, verification.md, test results]
+
+Your task:
+1. Write a 2-minute narrative covering problem -&gt; design decision -&gt; outcome
+2. Highlight one key tradeoff accepted by the team
+3. Provide evidence file references for each major claim
+
+Output: concise, demo-ready architecture story with proof anchors.
+```
+
+**Success:** Role A narrative is ready for Role F to integrate into slides.
+
+---
+
+## Day 4 Summary Checkpoint
+
+Before moving to Day 5, verify:
+
+- [ ] Daily preflight passed
+- [ ] Role A: verify and archive complete, gate owner approved
+- [ ] Role E: API endpoints validated, CI truthfulness proven
+- [ ] Role D: Evidence package documented, preliminary recommendation stated
+- [ ] Role F: Story outline created, 4+ rubric categories covered with evidence
+
+---
+
+# 10. Day 5 &#226;€“ Final Demo, Rehearsal &amp; Release
+
+**Time budget:** 4&#226;€“5 hours  
+**Goals:** Finalize go/no-go, build and rehearse demo, prepare fallback, get final approvals
+
+---
+
+## Run Daily Preflight First
+
+```powershell
+$changeId = Get-ChildItem openspec/changes -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty Name
+Write-Host &quot;Active change id: $changeId&quot;
+Get-Location
+git branch --show-current
+Test-Path .github/workflows/ci.yml
+```
+
+---
+
+## Phase 3 (Role B) &#226;€“ Release Readiness Support *(Role B, Day 4)*
+
+**Coach note *(Role B)*:** Treat this as the stabilization pass, around 30&#226;€“45 minutes. Close defects, capture evidence, and leave QA with a clean handoff.
+
+### Task B3.1 &#226;€“ Resolve QA and CI Defects and Provide Implementation Evidence
+
+**Owner:** Role B | **ETA:** 30 minutes
+
+**For each defect from Role D:**
+1. Reproduce failure locally with exact Role D command
+2. Fix root cause (the implementation, not the test)
+3. Verify fix passes Role D&#39;s test
+4. Add comment in code explaining the fix
+
+```powershell
+pytest -q
+```
+
+**Copilot prompt for this phase *(Role B)*:**
+
+```
+You are Role B addressing QA defects and providing clean handoff evidence.
+
+DEFECTS FROM ROLE D:
+[Paste failing test output and Role D&#39;s issue list]
+
+CURRENT IMPLEMENTATION:
+[Paste relevant source files]
+
+APPROVED CONTRACTS:
+[Paste design.md schema and guardrail contracts]
+
+Your task:
+1. Root-cause each failing test
+2. Propose minimal fix preserving schema contracts
+3. Show pass evidence after each fix
+4. Log what changed and why
+
+Format: defect-by-defect fix log with before/after evidence.
+```
+
+**Pass if:** All critical defects closed and tests pass locally.
+
+---
+
+## Phase 3 (Role D) &#226;€“ Final Release Support *(Role D, Days 4&#226;€“5)*
+
+**Coach note *(Role D)*:** This final QA pass usually takes 20&#226;€“30 minutes. Make the recommendation explicit and readable for non-engineering decision makers.
+
+### Task D3.1 &#226;€“ Deliver Final Go/No-Go Recommendation
+
+**Owner:** Role D | **ETA:** 20 minutes
+
+**What you&#39;re doing:** Finalizing your release recommendation for the human gate owner.
+
+**Final recommendation format:**
+
+```markdown
+## Final Go/No-Go Recommendation
+
+**Decision:** GO / NO-GO / GO-WITH-CONDITIONS
+
+**Rationale:** [2-3 sentences summarizing key evidence]
+
+**Evidence Sources:**
+- Test Results: [Link or paste test output]
+- Critical Issues: [Link to issue list, or &quot;None identified&quot;]
+- Risk Assessment: [Link to rapid-peer-review.md]
+
+**If NO-GO:** What must be fixed?
+[List blocking issues with owner and fix criteria]
+
+**If GO-WITH-CONDITIONS:** What conditions must be met?
+[List conditions, e.g., &quot;go if timeout test passes on CI&quot;]
+
+**Confidence Level:** [High / Medium / Low]
+
+**Signed by:** [Role D Name/Team]
+```
+
+**Pass if:** Recommendation is explicit, readable, and backed by objective evidence.
+
+---
+
+## Phase 3 (Role E) &#226;€“ Demo Environment Support *(Role E, Day 5)*
+
+**Coach note *(Role E)*:** Plan 20&#226;€“35 minutes to prepare demo reliability. A good fallback plan is not optional; it is part of delivery quality.
+
+### Task E3.1 &#226;€“ Prepare Reliable Demo Runtime Path and Fallback Startup Guidance
+
+**Owner:** Role E | **ETA:** 20 minutes
+
+**Demo startup checklist:**
+- [ ] Application starts in &lt;10 seconds from cold state
+- [ ] /health endpoint responds within 2 seconds
+- [ ] /docs loads and is readable
+- [ ] Main inference endpoint responds with expected output in &lt;5 seconds
+- [ ] Error cases return helpful, schema-compliant error messages
+
+**Demo startup script (save to `docs/demo-startup.md`):**
+
+```powershell
+# Activate environment
+.\.venv\Scripts\Activate.ps1
+
+# Start app
+Write-Host &quot;Starting FastAPI app...&quot;
+uvicorn src.main:app --reload --port 8000
+
+# In separate terminal, test readiness
+curl -X GET http://localhost:8000/health
+```
+
+**Fallback plan (if app fails to start during demo):**
+1. Have a pre-recorded demo output ready (screenshot or short video)
+2. Have curl commands pre-staged to test endpoints from terminal
+3. Have documentation showing expected inputs and outputs
+
+**Copilot prompt for this phase *(Role E)*:**
+
+```
+You are an expert SRE preparing demo environment reliability and fallback procedures.
+
+DEMO STARTUP SEQUENCE:
+[Paste startup commands and expected outputs]
+
+KNOWN RISKS:
+[Paste any startup issues seen during development]
+
+Your task:
+1. Confirm demo startup is deterministic and &lt;10 seconds
+2. Write fallback instructions for top 3 failure scenarios
+3. Identify last-minute environment risks
+
+Generate:
+- Demo readiness report
+- Fallback procedure card (one page, any presenter can execute)
+- Final environment risk list
+
+Format: operational, simple enough for any presenter to follow under pressure.
+```
+
+**Pass if:** Demo startup tested, fallback plan documented, any presenter can run it.
+
+---
+
+## Phase 1 (Role F) &#226;€“ Build Presentation Package *(Role F, Day 5)*
+
+**Coach note *(Role F)*:** Expect 40&#226;€“60 minutes for slide and script assembly. Keep one core message per slide and attach proof for each claim.
+
+### Task F1.1 &#226;€“ Create 5&#226;€“7 Slide Sequence and Map Each Claim to Evidence
+
+**Owner:** Role F | **ETA:** 40 minutes
+
+**In Copilot Chat:**
+
+```text
+/opsx-continue
+```
+
+**Expected result files:**
+1. `docs/demo-script.md` (updated)
+2. `docs/rubric-evidence-map.md` (updated)
+3. `docs/ai-practice-log.md` (updated)
+
+**Copilot prompt for this phase *(Role F)*:**
+
+```
+You are an expert Demo Presentation Architect. Your task is to convert technical delivery into a
+reviewer-ready slide narrative.
+
+STORY OUTLINE:
+[Paste Phase 0 narrative output from docs/demo-script.md]
+
+TECHNICAL EVIDENCE SOURCES:
+[Paste key file/test references from Roles A-E]
+
+TEAM HANDOFF ORDER:
+[Describe presenter sequence and who covers which section]
+
+Your task:
+1. Design a 5-7 slide deck with one core message per slide
+2. Attach explicit proof references to each major slide claim
+3. Write speaker transitions for smooth role handoffs
+4. Keep language accessible for mixed technical/non-technical audience
+
+Generate:
+- Slide-by-slide content plan
+- Speaker notes with transitions
+- Evidence callouts per slide
+
+Format: delivery-ready and aligned to 5-minute time constraint.
+```
+
+**Validation:** Every major claim has at least one file reference.  
+**Pass if:** Slide deck and speaker notes complete, every claim has a proof reference.
+
+---
+
+## Phase 2 (Role F) &#226;€“ Rehearsal and Timing *(Role F, Day 5)*
+
+**Coach note *(Role F)*:** Reserve 30&#226;€“45 minutes for timed rehearsal. Tight timing and confident transitions are the difference between good and excellent delivery.
+
+### Task F2.1 &#226;€“ Run Timed Rehearsal and Finalize Transitions Plus Q&amp;A
+
+**Owner:** Role F | **ETA:** 30 minutes
+
+**Rehearsal checklist:**
+- [ ] Full team runs through presentation reading speaker notes aloud
+- [ ] Each role&#39;s section is timed (goal: stay under 5 minutes total)
+- [ ] Transitions between roles are smooth and natural
+- [ ] Live demo tested, fallback path clear
+- [ ] Q&amp;A likely questions anticipated and answers prepared
+
+**Likely evaluator questions:**
+- &quot;Why did you make this architectural decision?&quot;
+- &quot;How do you handle failure case X?&quot;
+- &quot;What would you do differently next time?&quot;
+- &quot;How does this align with the rubric categories?&quot;
+
+**Validation:**
+
+```powershell
+pytest -q
+uvicorn src.main:app --reload
+```
+
+**Copilot prompt for this phase *(Role F)*:**
+
+```
+You are an expert Demo Coach hardening delivery timing, response confidence, and failure recovery.
+
+CURRENT SCRIPT:
+[Paste docs/demo-script.md draft]
+
+LIVE DEMO PATH:
+[Paste commands and expected outputs for runtime demo]
+
+KNOWN WEAK AREAS:
+[Paste sections that run long, lack evidence, or have risky transitions]
+
+Your task:
+1. Tighten script timing to 3-5 minutes total
+2. Generate likely evaluator Q&amp;A with strong evidence-based answers
+3. Produce fallback transitions for demo interruptions or runtime failure
+4. Preserve confidence and narrative continuity under time pressure
+
+Generate:
+- Revised timed script
+- Q&amp;A prep sheet (question, answer, evidence anchor)
+- Fallback transition lines for top 3 disruption scenarios
+
+Format: speaker-friendly, realistic, and rehearsal-ready.
+```
+
+**Pass if:** Full run completes in &lt;5 minutes, all speakers ready, Q&amp;A answers prepared.
+
+---
+
+## Phase 3 (Role F) &#226;€“ Final Package Handoff *(Role F, Day 5)*
+
+**Coach note *(Role F)*:** Plan 20&#226;€“30 minutes for final lock. Make sure any presenter can run the sequence even under demo-day pressure.
+
+### Task F3.1 &#226;€“ Deliver Final Script, Speaking Order, and Contingency Plan
+
+**Owner:** Role F | **ETA:** 20 minutes
+
+**In Copilot Chat:**
+
+```text
+/opsx-verify
+```
+
+**Expected result files:**
+1. `docs/demo-script.md` (finalized)
+2. `docs/rubric-evidence-map.md` (finalized)
+3. `docs/go-no-go-checklist.md` (finalized)
+
+**Final package contents:**
+1. **Slide deck** (PDF or online link) with speaker notes on each slide
+2. **Speaker order and timing:** Who speaks when and for how long
+3. **Live demo script:** Exact curl commands or UI interactions
+4. **Fallback plan:** What to show if demo fails
+5. **Q&amp;A talking points:** Likely questions and prepared answers
+
+**Copilot prompt for this phase *(Role F)*:**
+
+```
+You are an expert Capstone Delivery Manager finalizing a complete run-of-show package.
+
+FINAL SCRIPT AND SLIDE PLAN:
+[Paste finalized docs/demo-script.md and slide sequence]
+
+EVIDENCE AND GATE STATUS:
+[Paste final rubric-evidence-map and go/no-go status]
+
+SPEAKER AVAILABILITY:
+[Describe which team members are available and backup presenters]
+
+Your task:
+1. Finalize speaking order and section ownership
+2. Confirm evidence alignment for every key claim
+3. Define contingency actions for speaker or runtime disruptions
+4. Produce a single handoff-ready presentation package
+
+Generate:
+- Final run-of-show document
+- Speaker-by-speaker guide with timing
+- Contingency decision tree for top 3 failure scenarios
+- Final sign-off checklist
+
+Format: any-presenter-executable under demo-day pressure.
+```
+
+**Pass if:** Final package complete, all speakers rehearsed, demo and fallback tested.
+
+---
+
+## Day 5 Final Gate Checks
+
+### Gate 1 &#226;€“ Role D Release Recommendation
+
+**Gate owner:** Human gate owner  
+**Input:** Final go/no-go recommendation with evidence from Role D  
+**Decision:** Human gate owner approves or requests additional work
+
+&gt; **Do NOT proceed to Gate 2 until Gate 1 is approved.**
+
+---
+
+### Gate 2 &#226;€“ Final Demo Sign-Off
+
+**Gate owner:** Role F + Human gate owner  
+**Input:** Rehearsed demo, final script, contingency plan  
+**Decision:** Demo and fallback validated and approved
+
+&gt; **Do NOT proceed to Gate 3 until Gate 2 is approved.**
+
+---
+
+### Gate 3 &#226;€“ Final Release Approval
+
+**Gate owner:** Human gate owner  
+**Input:** Role D recommendation + Role F demo sign-off + all role completion checklists  
+**Decision:** Final release approved, team ready to present
+
+---
+
+## Day 5 Summary Checkpoint
+
+Before presentation day, verify:
+
+- [ ] Daily preflight passed
+- [ ] Role B Phase 3: All QA defects resolved
+- [ ] Role D Phase 3: Final go/no-go recommendation delivered
+- [ ] Role E Phase 3: Demo environment tested, fallback documented
+- [ ] Role F Phase 1-3: Slides built, rehearsed, finalized
+- [ ] Gate 1 passed: Human gate owner approved Role D recommendation
+- [ ] Gate 2 passed: Demo and fallback validated
+- [ ] Gate 3 passed: Final release approval received
+
+---
+
+# 11. Role Completion Checklists
+
+## Role A &#226;€“ Completion Checklist
+
+- [ ] Scope and non-goals approved by human gate owner
+- [ ] Proposal, design, and tasks approved before /opsx-apply
+- [ ] All task acceptance criteria are measurable (&quot;done when&quot; is testable)
+- [ ] Schemas and guardrails match implementation and tests
+- [ ] No contract violations in /opsx-apply output
+- [ ] Spec lifecycle archived (/opsx-archive complete)
+- [ ] Demo architecture narrative finalized for Role F
+
+## Role B &#226;€“ Completion Checklist
+
+- [ ] Environment ready (venv, dependencies, tests collect)
+- [ ] /opsx-apply complete: all tasks implemented
+- [ ] Tests passing locally
+- [ ] Guardrails integrated
+- [ ] Error handling hardened
+- [ ] QA defects resolved
+- [ ] Known risks documented for go/no-go
+
+## Role C &#226;€“ Completion Checklist
+
+- [ ] Failure policy written for at least 4 scenarios
+- [ ] Role A reviewed and approved failure policy
+- [ ] Safe orchestration flow implemented
+- [ ] Timeout controls in place with tests
+- [ ] Retry controls in place with tests
+- [ ] Fallback controls in place with tests
+- [ ] Idempotency controls in place with tests
+- [ ] Evidence documented in docs/rapid-peer-review.md
+- [ ] Residual risks clearly stated
+
+## Role D &#226;€“ Completion Checklist
+
+- [ ] Test matrix created for happy, failure, and guardrail paths
+- [ ] Unit and integration tests written and passing
+- [ ] Coverage &gt;80% on happy path and guardrail paths
+- [ ] Evidence package documented (test summary, risks, confidence level)
+- [ ] Preliminary recommendation drafted
+- [ ] Final go/no-go recommendation delivered
+- [ ] RAPID and go/no-go docs complete
+- [ ] Rubric evidence map current
+
+## Role E &#226;€“ Completion Checklist
+
+- [ ] App starts cleanly in &lt;10 seconds
+- [ ] Tests collect without import errors
+- [ ] CI workflow exists and references pytest
+- [ ] API endpoints validated (health, docs, inference)
+- [ ] CI truthfulness proven (break-and-revert cycle)
+- [ ] Release and runtime risks documented
+- [ ] Demo environment path tested
+- [ ] Fallback plan documented
+
+## Role F &#226;€“ Completion Checklist
+
+- [ ] Story outline created (4+ rubric categories covered)
+- [ ] Evidence mapping complete
+- [ ] Slide deck and speaker notes complete
+- [ ] Every major claim has evidence anchor
+- [ ] Team rehearsed (full run in &lt;5 minutes)
+- [ ] Demo and fallback paths tested
+- [ ] Q&amp;A answers prepared
+- [ ] Final sign-off received
+
+---
+
+# 12. Success Tips by Role
+
+## Role A &#226;€“ Success Tips
+
+1. **Lock controls early** &#226;€“ Don&#39;t start proposing before guardrails are clear
+2. **Write scenario, not implementation** &#226;€“ &quot;Accept user query and return agent decision&quot; not &quot;implement LLM call with retry&quot;
+3. **Make tasks specific and testable** &#226;€“ &quot;Create `src/models/decision.py` with Decision class&quot; not &quot;model the decision space&quot;
+4. **Reference files, not concepts** &#226;€“ &quot;Add timeout decorator to `src/agent_core.py`&quot; not &quot;add resilience&quot;
+5. **Treat specification as source-of-truth** &#226;€“ If implementation deviates, the spec was wrong, not the code
+6. **Use Copilot to generate proposal structure** &#226;€“ The pattern (problem &#226;†’ design &#226;†’ tasks) is standard; let Copilot generate it
+7. **Archive early, archive often** &#226;€“ Finalize specs so teams can work in parallel without spec churn
+
+## Role B &#226;€“ Success Tips
+
+1. **Follow tasks in order** &#226;€“ Don&#39;t skip ahead or reorder tasks from tasks.md
+2. **Make incremental changes** &#226;€“ Apply one task, test, commit, move to next
+3. **Don&#39;t change contracts** &#226;€“ If schema needs adjustment, ask Role A first
+4. **Test locally before handing off** &#226;€“ Make sure pytest passes before saying &quot;done&quot;
+5. **Document deviations** &#226;€“ If you deviate from tasks.md, document why and ask Role A
+6. **Use Copilot for boilerplate** &#226;€“ FastAPI routes, pydantic models, standard patterns &#226;€“ let Copilot generate them
+7. **Log decisions** &#226;€“ Add comments at non-obvious code points so others can understand your reasoning
+
+## Role C &#226;€“ Success Tips
+
+1. **Start with failure policy, not code** &#226;€“ Write how each failure should behave before implementing
+2. **Test failures, not just happy paths** &#226;€“ The most important tests are the ones that fail on purpose
+3. **Keep controls independent** &#226;€“ One control failing should not break another
+4. **Log at every decision point** &#226;€“ &quot;Retrying&quot;, &quot;using fallback&quot;, &quot;request is idempotent&quot; &#226;€“ make the control visible
+5. **Don&#39;t add features during hardening** &#226;€“ Focus only on making failures safe
+6. **Document residual risk clearly** &#226;€“ If something is still risky, say it explicitly
+
+## Role D &#226;€“ Success Tips
+
+1. **Test failures, not just happy paths** &#226;€“ The most important tests are the ones that fail on purpose
+2. **Make tests self-documenting** &#226;€“ Test name + assertion comments = clear evidence of what was checked
+3. **Mock external dependencies** &#226;€“ Don&#39;t call real APIs; mock them and test behavior in isolation
+4. **Cover error paths** &#226;€“ Every error code should have at least one test that triggers it
+5. **Test contracts, not implementation** &#226;€“ Assert on output schemas and behavior, not internal logic
+6. **One assertion per test (ideally)** &#226;€“ If a test checks multiple things, split it into multiple tests
+7. **Use Copilot to generate test boilerplate** &#226;€“ Standard pytest patterns, fixtures, mocks &#226;€“ let Copilot generate them
+8. **Escalate quality gaps early** &#226;€“ If tests fail due to design issues, loop Role A and Role B in immediately
+
+## Role E &#226;€“ Success Tips
+
+1. **Establish baseline early** &#226;€“ Get a passing test run and working CI before iterating on features
+2. **CI is the source of truth** &#226;€“ If it passes in CI but fails locally, your environment is wrong, not the code
+3. **Test CI with breakage** &#226;€“ Intentionally break a test and verify CI catches it; this proves CI is truthful
+4. **Health checks are your friend** &#226;€“ A /health endpoint is the first sign the app is working
+5. **Logs tell the story** &#226;€“ Make sure logs are readable; they&#39;re your first debugging tool when things fail
+6. **Demo environment &#226;‰&#160; dev environment** &#226;€“ Demo should be as close to production as possible
+7. **Use Copilot for workflow boilerplate** &#226;€“ GitHub Actions workflows, health endpoints, OpenAPI docs &#226;€“ let Copilot generate them
+8. **Fallback plans are not optional** &#226;€“ Demo always needs a backup (recorded output, static response, etc.)
+
+## Role F &#226;€“ Success Tips
+
+1. **Start with evidence, then craft narrative around it** &#226;€“ Don&#39;t fabricate claims
+2. **Keep one central message per slide** &#226;€“ Don&#39;t crowd ideas
+3. **Avoid architecture depth that does not affect rubric scoring** &#226;€“ Keep the story focused
+4. **Time every section; overrun is a scoring risk** &#226;€“ Practice staying within the 5-minute limit
+5. **Build a fallback path before final rehearsal** &#226;€“ Demo failures happen; be ready
+6. **Use file-linked proof language** &#226;€“ &quot;As shown in docs/...&quot; &#226;€“ make evidence explicit
+7. **Ask role owners to validate claims before final lock** &#226;€“ Don&#39;t misrepresent the work
+8. **End with outcome and decision-readiness, not implementation detail** &#226;€“ Focus evaluator on the right question
+
+---
+
+# 13. Appendix &#226;€“ Commands, Definitions &amp; Quick Reference
+
+## OpenSpec Commands
+
+| Command | Phase | Primary Owner | Purpose |
+|---------|-------|---------------|---------|
+| `/opsx-explore` | 0 | Role A | Inspect current behavior, identify gaps |
+| `/opsx-propose` | 1 | Role A | Generate proposal.md, design.md, tasks.md |
+| `/opsx-apply` | 2 | Role B | Execute approved tasks into source files |
+| `/opsx-continue` | 2 | Role B | Resume apply after interruption |
+| `/opsx-verify` | 3 | Role A | Validate implementation against proposal |
+| `/opsx-archive` | 3 | Role A | Archive finalized change, update openspec/specs |
+
+## Environment Setup
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+uv sync
+```
+
+## Test Commands
+
+```powershell
+pytest -q                                  # Run all tests
+pytest -q --collect-only                   # Collect without running
+pytest -k test_name                        # Run specific test
+pytest tests/test_resilience.py -v         # Run specific file verbose
+pytest --cov=src --cov-report=term-missing # Coverage report
+```
+
+## Runtime Commands
+
+```powershell
+uvicorn src.main:app --reload
+curl -X GET http://localhost:8000/health
+curl -X GET http://localhost:8000/docs
+curl -X POST http://localhost:8000/inference -H &quot;Content-Type: application/json&quot; -d &#39;{&quot;input&quot;:&quot;value&quot;}&#39;
+```
+
+## Git Commands
+
+```powershell
+git branch --show-current
+git checkout main
+git commit -am &quot;message&quot;
+git push origin main
+```
+
+## Resilience Definitions
+
+| Term | Definition |
+|------|-----------|
+| **Timeout** | Max wait time before declaring failure (e.g., 5 seconds) |
+| **Retry** | Attempt operation multiple times with delay (e.g., 3 tries: 0s, 1s, 2s) |
+| **Fallback** | Safe backup behavior when primary path fails |
+| **Idempotency** | Same request repeated = same effect, no duplicate side effects |
+| **Residual Risk** | Risk remaining after all mitigations are in place |
+
+## Rubric Categories
+
+| # | Category | Primary Owner |
+|---|----------|---------------|
+| 1 | Agent Functionality and Correctness | Role B |
+| 2 | Spec-Driven Design Quality | Role A |
+| 3 | Engineering Quality | Roles B, D, E |
+| 4 | RAPID Controls Execution | Role C |
+| 5 | AI-Assisted Development Practice | All roles |
+| 6 | Demonstration and Communication | Role F |
+
+## Project File Structure (Expected by Day 5)
+
+```
+project-root/
+&#226;”œ&#226;”€&#226;”€ src/
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ agent_core.py         # orchestration + resilience
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ main.py               # FastAPI app
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ deps.py
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ models/
+&#226;”‚   &#226;”‚   &#226;”œ&#226;”€&#226;”€ decision.py
+&#226;”‚   &#226;”‚   &#226;””&#226;”€&#226;”€ tooling.py
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ guardrails/
+&#226;”‚   &#226;”‚   &#226;””&#226;”€&#226;”€ pipeline.py
+&#226;”‚   &#226;””&#226;”€&#226;”€ api/
+&#226;”œ&#226;”€&#226;”€ tests/
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ test_decision_model.py
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ test_guardrails.py
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ test_tools.py
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ test_health.py
+&#226;”‚   &#226;””&#226;”€&#226;”€ test_resilience.py
+&#226;”œ&#226;”€&#226;”€ docs/
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ demo-script.md
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ demo-startup.md
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ rubric-evidence-map.md
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ rapid-peer-review.md
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ go-no-go-checklist.md
+&#226;”‚   &#226;””&#226;”€&#226;”€ ai-practice-log.md
+&#226;”œ&#226;”€&#226;”€ openspec/
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ config.yaml
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ specs/
+&#226;”‚   &#226;””&#226;”€&#226;”€ changes/
+&#226;”‚       &#226;””&#226;”€&#226;”€ &lt;change-id&gt;/
+&#226;”‚           &#226;”œ&#226;”€&#226;”€ proposal.md
+&#226;”‚           &#226;”œ&#226;”€&#226;”€ design.md
+&#226;”‚           &#226;””&#226;”€&#226;”€ tasks.md
+&#226;”œ&#226;”€&#226;”€ .github/
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ copilot-instructions.md
+&#226;”‚   &#226;”œ&#226;”€&#226;”€ instructions/
+&#226;”‚   &#226;”‚   &#226;”œ&#226;”€&#226;”€ api.instructions.md
+&#226;”‚   &#226;”‚   &#226;””&#226;”€&#226;”€ testing.instructions.md
+&#226;”‚   &#226;””&#226;”€&#226;”€ workflows/
+&#226;”‚       &#226;””&#226;”€&#226;”€ ci.yml
+&#226;”œ&#226;”€&#226;”€ AGENTS.md
+&#226;”œ&#226;”€&#226;”€ README.md
+&#226;”œ&#226;”€&#226;”€ requirements.txt
+&#226;””&#226;”€&#226;”€ pytest.ini
+```
+
+---
+
+**This playbook is sequential. Follow it in order. Do not skip phases. Every gate must be approved before proceeding. Document everything &#226;€“ your work becomes evidence for the rubric.**
+
+**Good luck. Build something great.**
+
+---
+
+*End of Master Playbook &#226;€“ consolidates Capstone_Playbook.md, roleA.md, roleB.md, roleC.md, roleD.md, roleE.md, roleF.md*
+</code></pre>
+                </div>
+            </section>
+
+            <div class="footer-actions">
+                <button class="btn" id="expandAll">Expand All</button>
+                <button class="btn" id="collapseAll">Collapse All</button>
+                <button class="btn" id="resetProgress">Reset Progress</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            const STORAGE_KEY = "solo_capstone_progress_v1";
+            const checks = Array.from(document.querySelectorAll('input[type="checkbox"][data-task-id]'));
+            const progressLabel = document.getElementById("progressLabel");
+            const progressBar = document.getElementById("progressBar");
+            const searchBox = document.getElementById("searchBox");
+            const navLinks = Array.from(document.querySelectorAll(".nav a"));
+            const sections = Array.from(document.querySelectorAll("section[id]"));
+            const detailsEls = Array.from(document.querySelectorAll("details.task"));
+
+            function loadState() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+                } catch (_) {
+                    return {};
+                }
+            }
+
+            function saveState(state) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            }
+
+            function renderProgress() {
+                const total = checks.length;
+                const done = checks.filter((c) => c.checked).length;
+                progressLabel.textContent = done + " / " + total;
+                const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+                progressBar.style.width = pct + "%";
+
+                detailsEls.forEach((d) => {
+                    const cb = d.querySelector('input[type="checkbox"][data-task-id]');
+                    if (!cb) return;
+                    d.classList.toggle("done", cb.checked);
+                });
+            }
+
+            function initState() {
+                const state = loadState();
+                checks.forEach((c) => {
+                    const id = c.getAttribute("data-task-id");
+                    c.checked = !!state[id];
+                    c.addEventListener("change", () => {
+                        const cur = loadState();
+                        cur[id] = c.checked;
+                        saveState(cur);
+                        renderProgress();
+                    });
+                });
+                renderProgress();
+            }
+
+            function wireCopy() {
+                document.querySelectorAll("button.copy").forEach((btn) => {
+                    btn.addEventListener("click", async () => {
+                        const code = btn.parentElement.querySelector("code");
+                        if (!code) return;
+                        try {
+                            await navigator.clipboard.writeText(code.innerText);
+                            const old = btn.textContent;
+                            btn.textContent = "Copied";
+                            setTimeout(() => { btn.textContent = old; }, 900);
+                        } catch (_) {
+                            btn.textContent = "Copy failed";
+                            setTimeout(() => { btn.textContent = "Copy"; }, 900);
+                        }
+                    });
+                });
+            }
+
+            function wireSearch() {
+                searchBox.addEventListener("input", () => {
+                    const q = searchBox.value.trim().toLowerCase();
+                    document.querySelectorAll(".searchable, .task").forEach((el) => {
+                        const text = (el.innerText || "").toLowerCase();
+                        if (!q || text.includes(q)) {
+                            el.style.display = "";
+                        } else {
+                            if (el.classList.contains("task")) {
+                                el.style.display = "none";
+                            }
+                        }
+                    });
+                });
+            }
+
+            function wireExpandCollapse() {
+                document.getElementById("expandAll").addEventListener("click", () => {
+                    detailsEls.forEach((d) => { d.open = true; });
+                });
+                document.getElementById("collapseAll").addEventListener("click", () => {
+                    detailsEls.forEach((d) => { d.open = false; });
+                });
+            }
+
+            function wireReset() {
+                document.getElementById("resetProgress").addEventListener("click", () => {
+                    if (!confirm("Reset all checklist progress?")) return;
+                    localStorage.removeItem(STORAGE_KEY);
+                    checks.forEach((c) => { c.checked = false; });
+                    renderProgress();
+                });
+            }
+
+            function wireNavHighlight() {
+                const map = new Map(navLinks.map((a) => [a.getAttribute("href").slice(1), a]));
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        navLinks.forEach((a) => a.classList.remove("active"));
+                        const id = entry.target.getAttribute("id");
+                        const link = map.get(id);
+                        if (link) link.classList.add("active");
+                    });
+                }, { rootMargin: "-35% 0px -55% 0px", threshold: 0.01 });
+
+                sections.forEach((s) => obs.observe(s));
+            }
+
+            initState();
+            wireCopy();
+            wireSearch();
+            wireExpandCollapse();
+            wireReset();
+            wireNavHighlight();
+        })();
+    </script>
+</body>
+
+</html>

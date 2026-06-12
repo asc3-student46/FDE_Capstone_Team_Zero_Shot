@@ -1,0 +1,25 @@
+profile: core
+
+context:
+  project_name: "FDE Capstone Agent"
+  mission: "Decision-support assistant for operational go/no-go recommendations"
+  stack:
+    language: "Python 3.10+"
+    api: "FastAPI"
+    agent: "pydantic-ai"
+    tests: "pytest"
+  architecture:
+    pattern: "API -> Service -> Tools/Adapters"
+    dependency_direction: "outer layers depend on inner contracts"
+  operating_constraints:
+    - "No fabricated business values"
+    - "Escalate on insufficient evidence"
+    - "Human retains final decision authority"
+  quality_gates:
+    - "proposal reviewed before apply"
+    - "verify run before archive"
+    - "tests cover tool failures and partial-data decisions"
+  out_of_scope_defaults:
+    - "Unrequested infra redesign"
+    - "Unapproved auth model changes"
+    - "Unspecified adjacent feature expansion"
